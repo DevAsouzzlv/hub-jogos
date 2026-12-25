@@ -440,6 +440,41 @@ if (HubGame.currentScreen !== "jogadores") {
   errors.push(`goBack() no modo pergunta foi para "${HubGame.currentScreen}" em vez de "jogadores"`);
 }
 
+// 9) Teste funcional: memória persistente sobrevive a reload (com carta fechada) e recupera após Voltar acidental
+HubGame.clearSessionState();
+HubGame.gameEnvironment = "offline";
+HubGame.modo = "impostor";
+HubGame.iniciarPartida(themeNames[0]);
+const savedCards = HubGame.cartas.slice();
+HubGame.indiceAtual = 2;
+HubGame.visivel = true; // simula recarregar com palavra aberta na tela
+HubGame.visto = false;
+HubGame.saveSessionState();
+
+// Simula reload total da página
+HubGame.currentScreen = "inicio";
+HubGame.cartas = [];
+HubGame.indiceAtual = 0;
+HubGame.visivel = false;
+const restored = HubGame.restoreSessionState();
+if (!restored || HubGame.currentScreen !== "jogo" || HubGame.indiceAtual !== 2 || HubGame.cartas.length !== savedCards.length) {
+  errors.push(`restoreSessionState() falhou ao restaurar partida: restored=${restored}, screen=${HubGame.currentScreen}, idx=${HubGame.indiceAtual}`);
+}
+if (HubGame.visivel !== false) {
+  errors.push("restoreSessionState() deixou a carta visível (violação de privacidade após reload)");
+}
+
+// Simula clique acidental em Voltar durante a partida e retomada em 1 toque
+HubGame.goBack();
+if (!HubGame.lastInterruptedRound || HubGame.currentScreen !== "temas") {
+  errors.push("goBack() durante jogo não salvou snapshot de partida interrompida");
+}
+const resumed = HubGame.resumeInterruptedRound();
+if (!resumed || HubGame.currentScreen !== "jogo" || HubGame.indiceAtual !== 2 || HubGame.visivel !== false) {
+  errors.push("resumeInterruptedRound() não recuperou a partida interrompida corretamente");
+}
+HubGame.clearSessionState();
+
 if (errors.length) {
   console.error(JSON.stringify(errors, null, 2));
   process.exit(1);

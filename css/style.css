@@ -747,3 +747,43 @@ tr.imp td {
   background: #ffd1dc;
   color: #c0392b;
 }
+
+/* Memória Persistente & Recuperação de Partida */
+.session-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff9db;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.session-banner button {
+  width: auto;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.btn-resume-round {
+  width: 100%;
+  background: var(--y);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+

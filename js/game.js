@@ -50,6 +50,14 @@ const HubGame = {
   currentScreen: "inicio",
   elements: {},
 
+  // Memória Persistente (sobrevive a F5 / sair sem querer / botão voltar)
+  sessionStorageKey: "hub_session_state_v1",
+  sessionTtlMs: 6 * 60 * 60 * 1000, // 6 horas
+  sessionRestoredBanner: false,
+  lastInterruptedRound: null,
+  _navGuardsBound: false,
+  _handlingPopState: false,
+
   init() {
     this.cacheElements();
     this.loadSavedData();
@@ -57,7 +65,10 @@ const HubGame = {
       GameFilters.init();
     }
     this.bindGlobalEvents();
-    this.showScreen("inicio");
+    this.bindBrowserNavigationGuards();
+    if (!this.restoreSessionState()) {
+      this.showScreen("inicio", true);
+    }
   },
 
   cacheElements() {
@@ -109,6 +120,218 @@ const HubGame = {
       localStorage.setItem("hub_nomes_pergunta", JSON.stringify(this.jogadoresPergunta));
       localStorage.setItem("hub_hint_type", this.hintType);
     } catch (e) {}
+    this.saveSessionState();
+  },
+
+  snapshotCurrentRound() {
+    if (!this.cartas || !this.cartas.length) return null;
+    return {
+      modo: this.modo,
+      tema: this.tema,
+      usaDica: this.usaDica,
+      hintType: this.hintType,
+      cartas: this.cartas.slice(),
+      indiceAtual: this.indiceAtual,
+      visto: this.visto,
+      inicia: this.inicia,
+      ultInicia: this.ultInicia,
+      ultImp: (this.ultImp || []).slice(),
+      dicasI: (this.dicasI || []).slice(),
+      mmDif: (this.mmDif || []).slice(),
+      mmPal: (this.mmPal || []).slice(),
+      perguntaAtual: this.perguntaAtual,
+      perguntaEtapa: this.perguntaEtapa,
+      respostasPergunta: this.respostasPergunta ? Object.assign({}, this.respostasPergunta) : {}
+    };
+  },
+
+  resumeInterruptedRound() {
+    const snap = this.lastInterruptedRound;
+    if (!snap || !snap.cartas || !snap.cartas.length) return false;
+    this.gameEnvironment = "offline";
+    this.modo = snap.modo;
+    this.tema = snap.tema;
+    this.usaDica = snap.usaDica;
+    this.hintType = snap.hintType || this.hintType;
+    this.cartas = snap.cartas.slice();
+    this.indiceAtual = snap.indiceAtual || 0;
+    this.visivel = false; // Nunca expõe palavra secreta ao retomar
+    this.visto = Boolean(snap.visto);
+    this.inicia = snap.inicia || "";
+    this.ultInicia = snap.ultInicia || "";
+    this.ultImp = (snap.ultImp || []).slice();
+    this.dicasI = (snap.dicasI || []).slice();
+    this.mmDif = (snap.mmDif || []).slice();
+    this.mmPal = (snap.mmPal || []).slice();
+    this.perguntaAtual = snap.perguntaAtual || null;
+    this.perguntaEtapa = snap.perguntaEtapa || "cartas";
+    this.respostasPergunta = snap.respostasPergunta ? Object.assign({}, snap.respostasPergunta) : {};
+    this.lastInterruptedRound = null;
+    this.showScreen("jogo", true);
+    return true;
+  },
+
+  saveSessionState() {
+    try {
+      if (this.gameEnvironment !== "offline") return;
+      const restorable = ["modo_offline", "jogadores", "temas", "filtro_tema", "jogo"];
+      if (!restorable.includes(this.currentScreen) && !this.lastInterruptedRound) {
+        localStorage.removeItem(this.sessionStorageKey);
+        return;
+      }
+      const payload = {
+        timestamp: Date.now(),
+        currentScreen: this.currentScreen,
+        historyStack: (this.historyStack || []).slice(-10),
+        modo: this.modo,
+        tema: this.tema,
+        filtroTemaAtual: this.filtroTemaAtual,
+        usaDica: this.usaDica,
+        hintType: this.hintType,
+        numImpostoresCustom: this.numImpostoresCustom,
+        numImpostoresOutros: this.numImpostoresOutros,
+        cartas: this.cartas || [],
+        indiceAtual: this.indiceAtual || 0,
+        visto: Boolean(this.visto),
+        usados: (this.usados || []).slice(-80),
+        usadosP: (this.usadosP || []).slice(-80),
+        inicia: this.inicia || "",
+        ultInicia: this.ultInicia || "",
+        ultImp: this.ultImp || [],
+        dicasI: this.dicasI || [],
+        mmDif: this.mmDif || [],
+        mmPal: this.mmPal || [],
+        perguntaAtual: this.perguntaAtual || null,
+        perguntaEtapa: this.perguntaEtapa || "cartas",
+        respostasPergunta: this.respostasPergunta || {},
+        lastInterruptedRound: this.lastInterruptedRound || null
+      };
+      localStorage.setItem(this.sessionStorageKey, JSON.stringify(payload));
+    } catch (e) {}
+  },
+
+  clearSessionState() {
+    this.lastInterruptedRound = null;
+    this.sessionRestoredBanner = false;
+    try {
+      localStorage.removeItem(this.sessionStorageKey);
+    } catch (e) {}
+  },
+
+  restoreSessionState() {
+    try {
+      const raw = localStorage.getItem(this.sessionStorageKey);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (!data || !data.timestamp || (Date.now() - data.timestamp) > this.sessionTtlMs) {
+        this.clearSessionState();
+        return false;
+      }
+
+      this.gameEnvironment = "offline";
+      if (data.modo) this.modo = data.modo;
+      if (typeof data.tema !== "undefined") this.tema = data.tema;
+      if (data.filtroTemaAtual) this.filtroTemaAtual = data.filtroTemaAtual;
+      if (typeof data.usaDica === "boolean") this.usaDica = data.usaDica;
+      if (data.hintType) this.hintType = data.hintType;
+      if (typeof data.numImpostoresCustom !== "undefined") this.numImpostoresCustom = data.numImpostoresCustom;
+      if (typeof data.numImpostoresOutros === "number") this.numImpostoresOutros = data.numImpostoresOutros;
+      this.historyStack = Array.isArray(data.historyStack) ? data.historyStack : [];
+      this.cartas = Array.isArray(data.cartas) ? data.cartas : [];
+      this.indiceAtual = typeof data.indiceAtual === "number" ? data.indiceAtual : 0;
+      this.visivel = false; // Privacidade: carta sempre começa escondida após reload
+      this.visto = Boolean(data.visto);
+      this.usados = Array.isArray(data.usados) ? data.usados : [];
+      this.usadosP = Array.isArray(data.usadosP) ? data.usadosP : [];
+      this.inicia = data.inicia || "";
+      this.ultInicia = data.ultInicia || "";
+      this.ultImp = Array.isArray(data.ultImp) ? data.ultImp : [];
+      this.dicasI = Array.isArray(data.dicasI) ? data.dicasI : [];
+      this.mmDif = Array.isArray(data.mmDif) ? data.mmDif : [];
+      this.mmPal = Array.isArray(data.mmPal) ? data.mmPal : [];
+      this.perguntaAtual = data.perguntaAtual || null;
+      this.perguntaEtapa = data.perguntaEtapa || "cartas";
+      this.respostasPergunta = data.respostasPergunta || {};
+      this.lastInterruptedRound = data.lastInterruptedRound || null;
+
+      const validScreens = ["modo_offline", "jogadores", "temas", "filtro_tema", "jogo"];
+      if (!validScreens.includes(data.currentScreen)) {
+        return false;
+      }
+      if (data.currentScreen === "jogo") {
+        if (!this.cartas.length || (this.modo === "pergunta" && !this.perguntaAtual)) {
+          return false;
+        }
+      }
+
+      this.sessionRestoredBanner = true;
+      this.showScreen(data.currentScreen, true);
+      return true;
+    } catch (e) {
+      this.clearSessionState();
+      return false;
+    }
+  },
+
+  bindBrowserNavigationGuards() {
+    if (this._navGuardsBound || typeof window === "undefined" || !window.addEventListener) return;
+    this._navGuardsBound = true;
+
+    // Intercepta botão Voltar físico do celular/navegador para não fechar o jogo sem querer
+    window.addEventListener("popstate", () => {
+      if (this.currentScreen && this.currentScreen !== "inicio") {
+        this._handlingPopState = true;
+        const prevScreen = this.currentScreen;
+        this.goBack();
+        this._handlingPopState = false;
+        // Se o usuário cancelou a saída da partida, reempilha o estado no histórico
+        if (this.currentScreen === prevScreen && window.history && window.history.pushState) {
+          try {
+            window.history.pushState({ hubScreen: this.currentScreen }, "");
+          } catch (e) {}
+        }
+      }
+    });
+
+    // Aviso nativo do navegador ao tentar fechar/recarregar durante partida ativa
+    window.addEventListener("beforeunload", (e) => {
+      const inActiveRound = (this.currentScreen === "jogo") || (typeof HubOnline !== "undefined" && HubOnline.isOnline);
+      if (inActiveRound) {
+        this.saveSessionState();
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+  },
+
+  injectSessionControls() {
+    const card = this.elements.card;
+    if (!card) return;
+    let prefix = "";
+
+    if (this.sessionRestoredBanner && this.currentScreen !== "inicio") {
+      prefix += `
+        <div class="session-banner">
+          <span>💾 Sessão recuperada automaticamente</span>
+          <button class="sec" data-action="reset-session">Reiniciar</button>
+        </div>
+      `;
+      this.sessionRestoredBanner = false;
+    }
+
+    const canShowResume = ["inicio", "modo_offline", "jogadores", "temas"].includes(this.currentScreen);
+    if (canShowResume && this.lastInterruptedRound && this.lastInterruptedRound.cartas && this.lastInterruptedRound.cartas.length) {
+      const lbl = this.lastInterruptedRound.tema || this.lastInterruptedRound.modo || "Partida";
+      prefix += `
+        <button class="btn-resume-round" data-action="resume-interrupted">
+          ↩️ Retomar partida interrompida (${this.escapeHtml(lbl)})
+        </button>
+      `;
+    }
+
+    if (prefix) {
+      card.innerHTML = prefix + card.innerHTML;
+    }
   },
 
   getPlayers() {
@@ -177,6 +400,12 @@ const HubGame = {
     this.currentScreen = screenName;
     this.updateVoltarButtonVisibility();
 
+    if (screenName !== "inicio" && !this._handlingPopState && typeof window !== "undefined" && window.history && window.history.pushState) {
+      try {
+        window.history.pushState({ hubScreen: screenName }, "");
+      } catch (e) {}
+    }
+
     if (this.mm.timer) {
       clearInterval(this.mm.timer);
       this.mm.timer = null;
@@ -218,6 +447,9 @@ const HubGame = {
         this.renderJogo();
         break;
     }
+
+    this.injectSessionControls();
+    this.saveSessionState();
   },
 
   goBack() {
@@ -230,14 +462,15 @@ const HubGame = {
       return;
     }
 
-    // Se estiver em jogo offline
+    // Se estiver em jogo offline: pede confirmação e guarda snapshot caso o clique tenha sido sem querer
     if (this.currentScreen === "jogo") {
-      if (this.modo === "pergunta") {
-        if (confirm("Deseja interromper a partida atual e voltar aos jogadores?")) {
-          this.showScreen("jogadores", true);
-        }
-      } else if (confirm("Deseja interromper a partida atual e voltar aos temas?")) {
-        this.showScreen("temas", true);
+      const targetScreen = this.modo === "pergunta" ? "jogadores" : "temas";
+      const msg = this.modo === "pergunta"
+        ? "Partida em andamento! Deseja realmente interromper e voltar aos jogadores?"
+        : "Partida em andamento! Deseja realmente interromper e voltar aos temas?";
+      if (confirm(msg)) {
+        this.lastInterruptedRound = this.snapshotCurrentRound();
+        this.showScreen(targetScreen, true);
       }
       return;
     }
@@ -965,6 +1198,8 @@ const HubGame = {
   // ================= SORTEIO ================= //
   iniciarPartida(temaEscolhido) {
     this.tema = temaEscolhido;
+    this.lastInterruptedRound = null;
+    this.sessionRestoredBanner = false;
 
     if (this.gameEnvironment === "online") {
       this.iniciarPartidaOnline();
@@ -1229,6 +1464,7 @@ const HubGame = {
       if (jogador) {
         if (!this.respostasPergunta) this.respostasPergunta = {};
         this.respostasPergunta[jogador] = inp.value.trim();
+        this.saveSessionState();
       }
     }
   },
@@ -1757,6 +1993,7 @@ const HubGame = {
         this.visto = true;
       }
       this.renderJogo();
+      this.saveSessionState();
     });
 
     this.elements.proxBtn.addEventListener("click", () => {
@@ -1768,6 +2005,7 @@ const HubGame = {
       this.visto = false;
       this.visivel = false;
       this.renderJogo();
+      this.saveSessionState();
     });
 
     this.elements.againBtn.addEventListener("click", () => {
@@ -1890,11 +2128,13 @@ const HubGame = {
         case "pergunta-mostrar-oficial":
           this.perguntaEtapa = "pergunta_revelada";
           this.renderJogo();
+          this.saveSessionState();
           break;
 
         case "pergunta-revelar-impostor":
           this.perguntaEtapa = "resultado";
           this.renderJogo();
+          this.saveSessionState();
           break;
 
         case "pergunta-jogar-novamente":
@@ -2045,6 +2285,15 @@ const HubGame = {
           if (GameFilters.getActiveWordsCount(this.filtroTemaAtual || "Super-herói") > 0) {
             this.iniciarPartida(this.filtroTemaAtual || "Super-herói");
           }
+          break;
+
+        case "reset-session":
+          this.clearSessionState();
+          this.showScreen("inicio", true);
+          break;
+
+        case "resume-interrupted":
+          this.resumeInterruptedRound();
           break;
       }
     });
