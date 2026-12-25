@@ -168,6 +168,9 @@ const HubGame = {
 
   // ================= NAVEGAÇÃO E BOTÃO VOLTAR ================= //
   showScreen(screenName, skipHistory = false) {
+    if (this.currentScreen === "filtro_tema" && screenName !== "filtro_tema" && typeof GameFilters !== "undefined" && typeof GameFilters.ensureAtLeastOne === "function") {
+      GameFilters.ensureAtLeastOne(this.filtroTemaAtual);
+    }
     if (!skipHistory && this.currentScreen && this.currentScreen !== screenName) {
       this.historyStack.push(this.currentScreen);
     }
@@ -182,6 +185,9 @@ const HubGame = {
     switch (screenName) {
       case "inicio":
         this.renderInicio();
+        break;
+      case "modo_offline":
+        this.renderModoOffline();
         break;
       case "online_menu":
         this.renderOnlineMenu();
@@ -226,7 +232,11 @@ const HubGame = {
 
     // Se estiver em jogo offline
     if (this.currentScreen === "jogo") {
-      if (confirm("Deseja interromper a partida atual e voltar aos temas?")) {
+      if (this.modo === "pergunta") {
+        if (confirm("Deseja interromper a partida atual e voltar aos jogadores?")) {
+          this.showScreen("jogadores", true);
+        }
+      } else if (confirm("Deseja interromper a partida atual e voltar aos temas?")) {
         this.showScreen("temas", true);
       }
       return;
@@ -900,24 +910,56 @@ const HubGame = {
 
     const html = `
       <div class="who" style="margin-bottom: 6px">${themeObj.icon || "🎯"} Filtro: ${tema}</div>
-      <p style="margin-bottom: 12px; font-size: 0.9rem;">Escolha quais grupos você deseja no sorteio:</p>
+      <p style="margin-bottom: 10px; font-size: 0.9rem;">Escolha quais grupos você deseja no sorteio:</p>
+
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+        <button class="sec" data-action="filter-all-theme">✓ Marcar Todas</button>
+        <button class="sec" data-action="filter-clear-theme">✕ Limpar</button>
+      </div>
 
       <div class="filter-options-box">
         ${chipsHtml}
       </div>
 
-      <div class="filter-count-badge">
-        🎯 <b>${totalActive}</b> palavras ativas no sorteio
+      <div class="filter-count-badge" id="filter-count-badge">
+        ${totalActive > 0 ? `🎯 <b>${totalActive}</b> palavras ativas no sorteio` : `⚠️ Selecione ao menos 1 categoria para jogar`}
       </div>
 
-      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px">
-        <button class="sec" data-action="filter-all-theme">Marcar Todas</button>
-        <button class="btn-confirm" data-action="filter-play-theme">Jogar com Filtro ➔</button>
+      <div class="grid" style="grid-template-columns: 1fr; gap: 8px; margin-top: 12px">
+        <button class="btn-confirm" data-action="filter-play-theme" ${totalActive === 0 ? 'disabled' : ''}>Jogar com Filtro ➔</button>
       </div>
     `;
 
     this.elements.card.innerHTML = html;
     this.elements.card.style.background = "";
+  },
+
+  // Atualiza checkboxes, destaque e contador in-place para NÃO resetar o scroll da lista
+  syncFiltroTemaUI(tema) {
+    const card = this.elements.card;
+    if (!card) return;
+    const totalActive = GameFilters.getActiveWordsCount(tema);
+
+    const inputs = card.querySelectorAll('input[data-filter-theme][data-filter-sub]');
+    inputs.forEach(inp => {
+      const subKey = inp.getAttribute("data-filter-sub");
+      const active = GameFilters.isSubActive(tema, subKey);
+      inp.checked = active;
+      const chip = inp.closest(".filter-chip");
+      if (chip) chip.classList.toggle("active", active);
+    });
+
+    const badge = card.querySelector(".filter-count-badge");
+    if (badge) {
+      badge.innerHTML = totalActive > 0
+        ? `🎯 <b>${totalActive}</b> palavras ativas no sorteio`
+        : `⚠️ Selecione ao menos 1 categoria para jogar`;
+    }
+
+    const playBtn = card.querySelector('[data-action="filter-play-theme"]');
+    if (playBtn) {
+      playBtn.disabled = totalActive === 0;
+    }
   },
 
   // ================= SORTEIO ================= //
@@ -938,12 +980,82 @@ const HubGame = {
     }
   },
 
+  getPoolSeguro(tema, minNeeded) {
+    let pool = GameFilters.getWordsForTheme(tema).slice();
+    if (pool.length < minNeeded && tema !== "Misto" && THEME_DATABASE[tema]) {
+      const set = new Set(pool);
+      THEME_DATABASE[tema].items.forEach(it => {
+        if (!set.has(it.name)) {
+          pool.push(it.name);
+          set.add(it.name);
+        }
+      });
+    }
+    if (pool.length < minNeeded) {
+      const set = new Set(pool);
+      Object.keys(THEME_DATABASE).forEach(t => {
+        THEME_DATABASE[t].items.forEach(it => {
+          if (!set.has(it.name)) {
+            pool.push(it.name);
+            set.add(it.name);
+          }
+        });
+      });
+    }
+    return pool;
+  },
+
+  escolherParMimica(tema) {
+    const totPool = GameFilters.getWordsForTheme(tema);
+    const validSet = new Set(totPool);
+    let lista = GameFilters.getPairsForTheme(tema);
+
+    if (!lista.length) {
+      const rawPairs = tema === "Misto"
+        ? Object.keys(PARES).reduce((acc, k) => acc.concat(PARES[k] || []), [])
+        : (PARES[tema] || []);
+      // Tenta pares onde ao menos uma palavra pertence ao filtro ativo
+      lista = rawPairs.filter(p => {
+        const parts = p.split("|");
+        return parts.length === 2 && (validSet.has(parts[0]) || validSet.has(parts[1]));
+      });
+    }
+
+    if (!lista.length && totPool.length >= 2) {
+      // Fallback respeitando 100% o filtro escolhido: combina 2 palavras distintas do filtro
+      const picks = this.shuffle(totPool).slice(0, 2);
+      return `${picks[0]}|${picks[1]}`;
+    }
+
+    if (!lista.length) {
+      lista = tema === "Misto"
+        ? Object.keys(PARES).reduce((acc, k) => acc.concat(PARES[k] || []), [])
+        : (PARES[tema] || []);
+    }
+
+    let livres = lista.filter(p => this.usadosP.indexOf(p) < 0);
+    if (!livres.length) {
+      this.usadosP = [];
+      livres = lista.slice();
+    }
+
+    const parEscolhido = livres[this.randomInt(livres.length)];
+    if (parEscolhido) {
+      this.usadosP.push(parEscolhido);
+      return parEscolhido;
+    }
+
+    const fallbackPool = this.getPoolSeguro(tema, 2);
+    const picks = this.shuffle(fallbackPool).slice(0, 2);
+    return `${picks[0]}|${picks[1]}`;
+  },
+
   sortearPadrao() {
-    const pool = GameFilters.getWordsForTheme(this.tema);
     const players = this.getPlayers();
     const N = players.length;
     const nimp = (this.modo === "impostor") ? this.getOtherImpCount() : this.getDuplasImpCount();
     const npar = (this.modo === "impostor") ? 1 : (N - nimp) / 2;
+    const pool = this.getPoolSeguro(this.tema, npar);
 
     let livres = pool.filter(w => this.usados.indexOf(w) < 0);
     if (livres.length < npar) {
@@ -1007,24 +1119,7 @@ const HubGame = {
   },
 
   sortearMimica() {
-    const listaOriginal = GameFilters.getPairsForTheme(this.tema);
-    const totPool = GameFilters.getWordsForTheme(this.tema);
-
-    let lista = listaOriginal.filter(p => {
-      const a = p.split("|");
-      return totPool.indexOf(a[0]) >= 0 && totPool.indexOf(a[1]) >= 0;
-    });
-
-    if (!lista.length) lista = listaOriginal;
-
-    let livres = lista.filter(p => this.usadosP.indexOf(p) < 0);
-    if (!livres.length) {
-      this.usadosP = [];
-      livres = lista.slice();
-    }
-
-    const parEscolhido = livres[this.randomInt(livres.length)];
-    this.usadosP.push(parEscolhido);
+    const parEscolhido = this.escolherParMimica(this.tema);
 
     let ab = parEscolhido.split("|");
     if (this.randomInt(2) === 1) ab = [ab[1], ab[0]];
@@ -1192,11 +1287,45 @@ const HubGame = {
       return;
     }
 
-    const pool = GameFilters.getWordsForTheme(this.tema);
+    if (this.modo === "mimica") {
+      const parEscolhido = this.escolherParMimica(this.tema);
+      let ab = parEscolhido.split("|");
+      if (this.randomInt(2) === 1) ab = [ab[1], ab[0]];
+
+      const players = HubOnline.players;
+      const N = players.length;
+      const nI = this.getOtherImpCount();
+
+      let arr = [];
+      for (let q = 0; q < N - nI; q++) arr.push(ab[0]);
+      for (let q2 = 0; q2 < nI; q2++) arr.push(ab[1]);
+
+      const shuffledCards = this.shuffle(arr);
+      const starts = players[this.randomInt(N)].name;
+      const assignedMap = {};
+      const tableResults = [];
+
+      players.forEach((p, idx) => {
+        const card = shuffledCards[idx];
+        const isDif = card === ab[1];
+        assignedMap[p.id] = { card: card, hint: null };
+        tableResults.push({
+          name: p.name,
+          card: isDif ? `${card} (Diferente)` : card
+        });
+      });
+
+      HubOnline.hostDistributeCards(assignedMap, starts, this.tema, tableResults);
+      this.visivel = false;
+      this.showScreen("online_jogo_client");
+      return;
+    }
+
     const players = HubOnline.players;
     const N = players.length;
     const nimp = (this.modo === "impostor") ? this.getOtherImpCount() : this.getDuplasImpCount();
     const npar = (this.modo === "impostor") ? 1 : (N - nimp) / 2;
+    const pool = this.getPoolSeguro(this.tema, npar);
 
     let livres = pool.filter(w => this.usados.indexOf(w) < 0);
     if (livres.length < npar) {
@@ -1224,11 +1353,13 @@ const HubGame = {
 
     let impIndexOnline = 0;
     const usedHintsOnline = [];
+    const sortWords = this.shuffle(sorteadas.slice());
     players.forEach((p, idx) => {
       const card = shuffledCards[idx];
       let hint = null;
       if (card === "IMPOSTOR" && this.usaDica) {
-        hint = getHintForWord(sorteadas[0], this.hintType, impIndexOnline, usedHintsOnline);
+        const wordKey = (this.modo === "impostor") ? sorteadas[0] : sortWords[impIndexOnline % sortWords.length];
+        hint = getHintForWord(wordKey, this.hintType, impIndexOnline, usedHintsOnline);
         usedHintsOnline.push(hint);
         impIndexOnline++;
       }
@@ -1254,6 +1385,14 @@ const HubGame = {
     againBtn.style.display = "none";
     trocarBtn.style.display = "none";
     revelarBtn.style.display = "none";
+
+    if (this.modo === "pergunta") {
+      this.elements.subText.textContent = "Passe o celular para cada jogador responder em segredo";
+    } else if (this.indiceAtual >= players.length) {
+      this.elements.subText.textContent = `Tema: ${this.tema || "Geral"} · Hora de jogar e debater!`;
+    } else {
+      this.elements.subText.textContent = `Tema: ${this.tema || "Geral"} · Passe o celular em segredo`;
+    }
 
     // MODO PERGUNTA & RESPOSTA (INVERTIDO / IMPOSTOR)
     if (this.modo === "pergunta") {
@@ -1682,7 +1821,7 @@ const HubGame = {
           if (env === "online") {
             this.showScreen("online_menu");
           } else {
-            this.renderModoOffline();
+            this.showScreen("modo_offline");
           }
           break;
 
@@ -1878,25 +2017,34 @@ const HubGame = {
           break;
 
         case "nav-modo":
-          this.renderModoOffline();
+          this.showScreen("modo_offline");
           break;
 
         case "filter-all-theme":
           GameFilters.selectAll(this.filtroTemaAtual);
-          this.renderFiltroTema();
+          this.syncFiltroTemaUI(this.filtroTemaAtual);
+          break;
+
+        case "filter-clear-theme":
+          GameFilters.clearAll(this.filtroTemaAtual);
+          this.syncFiltroTemaUI(this.filtroTemaAtual);
           break;
 
         case "filter-play-theme":
-          this.iniciarPartida(this.filtroTemaAtual);
+          if (GameFilters.getActiveWordsCount(this.filtroTemaAtual) > 0) {
+            this.iniciarPartida(this.filtroTemaAtual);
+          }
           break;
 
         case "filter-all":
           GameFilters.selectAll(this.filtroTemaAtual || "Super-herói");
-          this.renderFiltroTema();
+          this.syncFiltroTemaUI(this.filtroTemaAtual || "Super-herói");
           break;
 
         case "filter-play":
-          this.iniciarPartida(this.filtroTemaAtual || "Super-herói");
+          if (GameFilters.getActiveWordsCount(this.filtroTemaAtual || "Super-herói") > 0) {
+            this.iniciarPartida(this.filtroTemaAtual || "Super-herói");
+          }
           break;
       }
     });
@@ -1906,11 +2054,11 @@ const HubGame = {
         const t = e.target.getAttribute("data-filter-theme");
         const s = e.target.getAttribute("data-filter-sub");
         GameFilters.toggleFilter(t, s);
-        this.renderFiltroTema();
+        this.syncFiltroTemaUI(t);
       } else if (e.target.matches("[data-universe]")) {
         const uni = e.target.getAttribute("data-universe");
         GameFilters.toggleFilter("Super-herói", uni);
-        this.renderFiltroTema();
+        this.syncFiltroTemaUI("Super-herói");
       }
     });
   }

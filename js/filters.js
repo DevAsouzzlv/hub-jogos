@@ -59,23 +59,38 @@ const GameFilters = {
     }
   },
 
-  // Alterna o status de uma subcategoria
+  // Alterna o status de uma subcategoria (só persiste no localStorage quando >= 1 ativa)
   toggleFilter(themeName, subKey) {
     if (!this.filtersState[themeName] || !this.filtersState[themeName].hasOwnProperty(subKey)) {
       return false;
     }
 
     const currentThemeFilters = this.filtersState[themeName];
-    const activeCount = Object.values(currentThemeFilters).filter(Boolean).length;
-
-    // Impede desmarcar a última subcategoria ativa do tema
-    if (activeCount === 1 && currentThemeFilters[subKey]) {
-      return false;
-    }
-
     currentThemeFilters[subKey] = !currentThemeFilters[subKey];
-    this.save();
+
+    const activeCount = Object.values(currentThemeFilters).filter(Boolean).length;
+    if (activeCount > 0) {
+      this.save();
+    }
     return true;
+  },
+
+  // Desmarca todas as subcategorias na tela para facilitar escolher apenas algumas
+  clearAll(themeName) {
+    if (this.filtersState[themeName]) {
+      Object.keys(this.filtersState[themeName]).forEach(subKey => {
+        this.filtersState[themeName][subKey] = false;
+      });
+    }
+  },
+
+  // Garante ao menos uma subcategoria ativa ao sair da tela de filtro sem escolher
+  ensureAtLeastOne(themeName) {
+    if (!this.filtersState[themeName]) return;
+    const hasActive = Object.values(this.filtersState[themeName]).some(Boolean);
+    if (!hasActive) {
+      this.selectAll(themeName);
+    }
   },
 
   // Seleciona todas as subcategorias de um tema
