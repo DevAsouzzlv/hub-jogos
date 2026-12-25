@@ -311,9 +311,12 @@ const HubGame = {
 
     if (this.sessionRestoredBanner && this.currentScreen !== "inicio") {
       prefix += `
-        <div class="session-banner">
+        <div class="session-banner dismissible-notice">
           <span>💾 Sessão recuperada automaticamente</span>
-          <button class="sec" data-action="reset-session">Reiniciar</button>
+          <div class="session-banner-actions">
+            <button type="button" class="sec" data-action="reset-session">Reiniciar</button>
+            <button type="button" class="btn-dismiss-notice" data-action="dismiss-notice" aria-label="Fechar aviso" title="Fechar aviso">✕</button>
+          </div>
         </div>
       `;
       this.sessionRestoredBanner = false;
@@ -323,9 +326,12 @@ const HubGame = {
     if (canShowResume && this.lastInterruptedRound && this.lastInterruptedRound.cartas && this.lastInterruptedRound.cartas.length) {
       const lbl = this.lastInterruptedRound.tema || this.lastInterruptedRound.modo || "Partida";
       prefix += `
-        <button class="btn-resume-round" data-action="resume-interrupted">
-          ↩️ Retomar partida interrompida (${this.escapeHtml(lbl)})
-        </button>
+        <div class="resume-banner dismissible-notice">
+          <button type="button" class="btn-resume-round" data-action="resume-interrupted">
+            ↩️ Retomar partida interrompida (${this.escapeHtml(lbl)})
+          </button>
+          <button type="button" class="btn-dismiss-notice" data-action="dismiss-interrupted" aria-label="Fechar aviso" title="Descartar partida interrompida">✕</button>
+        </div>
       `;
     }
 
@@ -723,9 +729,10 @@ const HubGame = {
             ${HubOnline.mySubmittedAnswer ? '<p style="color: #27ae60; font-size: 0.8rem; font-weight: 700; margin: 4px 0 0;">✓ Resposta salva em segredo!</p>' : '<small class="pergunta-input-sub">🔒 Sua resposta fica registrada para a rodada.</small>'}
           </div>
 
-          <p class="pergunta-dica">
-            🧠 <b>Pense bem e digite sua resposta.</b> Todas as respostas serão exibidas no momento do debate!
-          </p>
+          <div class="pergunta-dica dismissible-notice">
+            <span>🧠 <b>Pense bem e digite sua resposta.</b> Todas as respostas serão exibidas no momento do debate!</span>
+            <button type="button" class="btn-dismiss-notice" data-action="dismiss-notice" aria-label="Fechar aviso" title="Fechar aviso">✕</button>
+          </div>
           <button class="sec" data-action="online-toggle-word" style="margin-top: 10px;">🙈 Esconder Pergunta</button>
         `;
       }
@@ -990,8 +997,9 @@ const HubGame = {
           <span>❓ <b>Pergunta Secreta</b></span>
           <span>🕵️ <b>${impCount}</b> infiltrado${impCount > 1 ? "s" : ""}</span>
         </div>
-        <div style="background: #ffffff; border: 2px dashed var(--ink); border-radius: 10px; padding: 10px; margin: 10px 0; font-size: 0.85rem; color: var(--mut); line-height: 1.4;">
-          💡 <b>Regra do Jogo:</b> Cada pessoa vê uma pergunta secreta no celular. O infiltrado recebe uma pergunta parecida ou oposta sem saber! Depois todos falam sua resposta e tentam descobrir quem recebeu a pergunta diferente!
+        <div class="notice-box dismissible-notice">
+          <span>💡 <b>Regra do Jogo:</b> Cada pessoa vê uma pergunta secreta no celular. O infiltrado recebe uma pergunta parecida ou oposta sem saber! Depois todos falam sua resposta e tentam descobrir quem recebeu a pergunta diferente!</span>
+          <button type="button" class="btn-dismiss-notice" data-action="dismiss-notice" aria-label="Fechar aviso" title="Fechar aviso">✕</button>
         </div>
       `;
     }
@@ -1761,9 +1769,10 @@ const HubGame = {
             </small>
           </div>
 
-          <p class="pergunta-dica">
-            🧠 <b>Pense bem e digite sua resposta.</b> Não fale nada agora! Todas as respostas serão exibidas juntas na tela no momento do debate.
-          </p>
+          <div class="pergunta-dica dismissible-notice">
+            <span>🧠 <b>Pense bem e digite sua resposta.</b> Não fale nada agora! Todas as respostas serão exibidas juntas na tela no momento do debate.</span>
+            <button type="button" class="btn-dismiss-notice" data-action="dismiss-notice" aria-label="Fechar aviso" title="Fechar aviso">✕</button>
+          </div>
         `;
         mainBtn.textContent = "Esconder pergunta";
       }
@@ -2295,6 +2304,24 @@ const HubGame = {
         case "resume-interrupted":
           this.resumeInterruptedRound();
           break;
+
+        case "dismiss-notice": {
+          const box = target.closest ? target.closest(".dismissible-notice") : null;
+          if (box && typeof box.remove === "function") {
+            box.remove();
+          }
+          break;
+        }
+
+        case "dismiss-interrupted": {
+          this.lastInterruptedRound = null;
+          this.saveSessionState();
+          const box = target.closest ? target.closest(".dismissible-notice") : null;
+          if (box && typeof box.remove === "function") {
+            box.remove();
+          }
+          break;
+        }
       }
     });
 

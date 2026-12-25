@@ -473,6 +473,23 @@ const resumed = HubGame.resumeInterruptedRound();
 if (!resumed || HubGame.currentScreen !== "jogo" || HubGame.indiceAtual !== 2 || HubGame.visivel !== false) {
   errors.push("resumeInterruptedRound() não recuperou a partida interrompida corretamente");
 }
+
+// 10) Teste funcional: botões X fecham avisos in-place e dismiss-interrupted limpa lastInterruptedRound
+HubGame.goBack();
+if (!elCache.card.innerHTML.includes("data-action=\"dismiss-interrupted\"")) {
+  errors.push("Aviso de partida interrompida não renderizou botão X (dismiss-interrupted)");
+}
+let removedBox = false;
+const fakeBox = { remove() { removedBox = true; } };
+const clickListeners = elCache.card.listeners["click"] || [];
+const fakeDismissBtn = {
+  closest: (sel) => (sel === "[data-action]" ? fakeDismissBtn : (sel === ".dismissible-notice" ? fakeBox : null)),
+  getAttribute: (attr) => (attr === "data-action" ? "dismiss-interrupted" : null),
+};
+clickListeners.forEach((fn) => fn({ target: fakeDismissBtn }));
+if (!removedBox || HubGame.lastInterruptedRound !== null) {
+  errors.push("dismiss-interrupted não removeu o aviso nem limpou lastInterruptedRound");
+}
 HubGame.clearSessionState();
 
 if (errors.length) {
