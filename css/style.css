@@ -756,10 +756,9 @@ tr.imp td {
   gap: 8px;
   background: #fff9db;
   border: 2px solid var(--ink);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 7px 10px;
   margin-bottom: 10px;
-  box-shadow: 3px 3px 0 var(--ink);
   font-size: 0.82rem;
   font-weight: 800;
   color: var(--ink);
@@ -788,36 +787,47 @@ tr.imp td {
 
 .resume-banner {
   display: flex;
-  align-items: stretch;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.btn-resume-round {
-  flex: 1;
-  width: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
   background: var(--y);
-  color: var(--ink);
   border: 3px solid var(--ink);
   border-radius: 12px;
-  padding: 10px 12px;
-  margin: 0;
+  box-shadow: 3px 3px 0 var(--ink);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+button.btn-resume-round {
+  all: unset;
+  flex: 1;
+  display: block;
+  padding: 10px 4px 10px 12px;
+  font-family: inherit;
   font-weight: 800;
   font-size: 0.88rem;
+  line-height: 1.3;
+  color: var(--ink);
   text-align: left;
-  box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.btn-resume-round:active {
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 0.8;
 }
 
 .notice-box {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   background: #ffffff;
   border: 2px dashed var(--ink);
   border-radius: 10px;
-  padding: 10px;
+  padding: 10px 8px 10px 10px;
   margin: 10px 0;
   font-size: 0.85rem;
   color: var(--mut);
@@ -829,44 +839,42 @@ tr.imp td {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   text-align: left;
 }
 
 button.btn-dismiss-notice {
+  all: unset;
   width: 28px;
   height: 28px;
   min-width: 28px;
-  padding: 0;
-  margin: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  box-shadow: 2px 2px 0 var(--ink);
-  font-size: 0.85rem;
-  font-weight: 800;
+  opacity: 0.5;
+  font-size: 0.82rem;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
+  border-radius: 6px;
   -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.12s ease;
 }
 
-button.btn-dismiss-notice:hover {
-  background: #ffd1dc;
+button.btn-dismiss-notice:hover,
+button.btn-dismiss-notice:active {
+  opacity: 1;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
 .resume-banner button.btn-dismiss-notice {
-  width: 38px;
-  min-width: 38px;
-  height: auto;
-  border-width: 3px;
-  border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--ink);
-  font-size: 0.95rem;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  margin-right: 4px;
 }
 
 
