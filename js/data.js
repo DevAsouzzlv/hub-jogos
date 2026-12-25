@@ -1,6 +1,6 @@
 /**
  * BANCO DE DADOS COMPLETO DO HUB DE JOGOS
- * Suporte a todos os 15 temas com subcategorias filtráveis e mais de 6.000 palavras.
+ * Suporte a todos os 16 temas com subcategorias filtráveis e mais de 6.000 palavras.
  * Cada palavra contém dicas individuais distintas (palavras e frases) para cada impostor da rodada.
  */
 
@@ -106400,6 +106400,3317 @@ const THEME_DATABASE = {
         ]
       }
     ]
+  },
+  "Personagens Bíblicos": {
+    "icon": "📖",
+    "color": "#c8a24a",
+    "subcategories": {
+      "eden_diluvio": {
+        "label": "Éden & Dilúvio",
+        "icon": "🌳",
+        "desc": "Adão, Eva, Caim, Abel, Noé e a arca"
+      },
+      "patriarcas": {
+        "label": "Patriarcas & Matriarcas",
+        "icon": "⭐",
+        "desc": "Abraão, Sara, Isaque, Rebeca, Jacó, Raquel e Lia"
+      },
+      "jose_egito": {
+        "label": "José do Egito",
+        "icon": "🧥",
+        "desc": "José, os irmãos, Potifar, o copeiro e o faraó dos sonhos"
+      },
+      "exodo": {
+        "label": "Êxodo & Deserto",
+        "icon": "🔥",
+        "desc": "Moisés, Arão, Miriã, Josué, Calebe e a travessia do deserto"
+      },
+      "conquista_juizes": {
+        "label": "Conquista & Juízes",
+        "icon": "🎺",
+        "desc": "Raabe, Débora, Jael, Gideão, Jefté e os juízes de Israel"
+      },
+      "sansao_dalila": {
+        "label": "Sansão & Dalila",
+        "icon": "💇",
+        "desc": "Sansão, Dalila, Manoá e os filisteus"
+      },
+      "rute_samuel_saul": {
+        "label": "Rute, Samuel & Saul",
+        "icon": "🌾",
+        "desc": "Rute, Noemi, Boaz, Ana, Eli, Samuel e o rei Saul"
+      },
+      "davi_golias": {
+        "label": "Davi & Golias",
+        "icon": "🪨",
+        "desc": "Davi, Golias, Mical, Abigail, Bate-Seba, Absalão e Natã"
+      },
+      "salomao_reis": {
+        "label": "Salomão & Reis",
+        "icon": "👑",
+        "desc": "Salomão, Rainha de Sabá, Acabe, Jezabel e os reis divididos"
+      },
+      "profetas_at": {
+        "label": "Profetas & Milagres do AT",
+        "icon": "🐋",
+        "desc": "Elias, Eliseu, Naamã, Jonas, Isaías, Jeremias e Ezequiel"
+      },
+      "daniel_ester": {
+        "label": "Daniel, Ester & Exílio",
+        "icon": "🦁",
+        "desc": "Daniel, fornalha ardente, Nabucodonosor, Ester, Mardoqueu e Neemias"
+      },
+      "jo_provacao": {
+        "label": "Jó & a Provação",
+        "icon": "🕊️",
+        "desc": "Jó, sua esposa e os quatro amigos que discursaram"
+      },
+      "natal_jesus": {
+        "label": "Natal & Nascimento de Jesus",
+        "icon": "🌟",
+        "desc": "Jesus, Maria, José, Isabel, João Batista, os magos e Herodes"
+      },
+      "doze_apostolos": {
+        "label": "Os Doze Apóstolos",
+        "icon": "🎣",
+        "desc": "Pedro, André, João, Tomé, Mateus, Judas Iscariotes e os demais"
+      },
+      "milagres_parabolas": {
+        "label": "Milagres & Parábolas",
+        "icon": "🌊",
+        "desc": "Lázaro, Zaqueu, Bartimeu, o Filho Pródigo, o Bom Samaritano e a parábola da rede"
+      },
+      "paixao_ressurreicao": {
+        "label": "Paixão & Ressurreição",
+        "icon": "✝️",
+        "desc": "Pilatos, Caifás, Barrabás, Dimas, José de Arimateia e a cruz"
+      },
+      "emaus_pentecostes": {
+        "label": "Estrada de Emaús & Pentecostes",
+        "icon": "🚶",
+        "desc": "Cleopas, o companheiro de Emaús, Maria Madalena, Matias e Ananias e Safira"
+      },
+      "paulo_igreja": {
+        "label": "Paulo & Igreja Primitiva",
+        "icon": "📜",
+        "desc": "Paulo, Barnabé, Silas, Timóteo, Estêvão, Lídia, Priscila e Áquila"
+      }
+    },
+    "items": [
+      {
+        "name": "Adão",
+        "sub": "eden_diluvio",
+        "word": "origem",
+        "phrase": "O primeiro homem, moldado do pó da terra.",
+        "words": [
+          "origem",
+          "barro",
+          "primeiro",
+          "jardim"
+        ],
+        "phrases": [
+          "O primeiro homem, moldado do pó da terra.",
+          "Recebeu a missão de dar nome a todos os animais.",
+          "Geralmente associado e lembrado por barro ou costela."
+        ]
+      },
+      {
+        "name": "Eva",
+        "sub": "eden_diluvio",
+        "word": "tentação",
+        "phrase": "Foi formada de um osso do primeiro homem.",
+        "words": [
+          "tentação",
+          "fruto",
+          "costela",
+          "mãe"
+        ],
+        "phrases": [
+          "Foi formada de um osso do primeiro homem.",
+          "Aceitou a oferta de uma criatura rastejante no jardim.",
+          "Geralmente associado e lembrado por fruto proibido ou costela."
+        ]
+      },
+      {
+        "name": "Serpente",
+        "sub": "eden_diluvio",
+        "word": "astúcia",
+        "phrase": "Convenceu o primeiro casal a provar o que era proibido.",
+        "words": [
+          "astúcia",
+          "engano",
+          "rastejar",
+          "sussurro"
+        ],
+        "phrases": [
+          "Convenceu o primeiro casal a provar o que era proibido.",
+          "Foi condenada a andar rente ao chão.",
+          "Geralmente associado e lembrado por jardim ou fruto."
+        ]
+      },
+      {
+        "name": "Caim",
+        "sub": "eden_diluvio",
+        "word": "inveja",
+        "phrase": "Primeiro filho que, tomado de ciúmes, tirou a vida do irmão.",
+        "words": [
+          "inveja",
+          "lavrador",
+          "marca",
+          "exílio"
+        ],
+        "phrases": [
+          "Primeiro filho que, tomado de ciúmes, tirou a vida do irmão.",
+          "Ouviu a pergunta sobre onde estava seu irmão e respondeu com ironia.",
+          "Geralmente associado e lembrado por oferta ou campo."
+        ]
+      },
+      {
+        "name": "Abel",
+        "sub": "eden_diluvio",
+        "word": "pastor",
+        "phrase": "Seu sacrifício de ovelhas agradou a Deus.",
+        "words": [
+          "pastor",
+          "oferta",
+          "sangue",
+          "inocente"
+        ],
+        "phrases": [
+          "Seu sacrifício de ovelhas agradou a Deus.",
+          "Foi o primeiro a morrer, vítima de ciúmes do irmão.",
+          "Geralmente associado e lembrado por rebanho ou oferta."
+        ]
+      },
+      {
+        "name": "Enoque",
+        "sub": "eden_diluvio",
+        "word": "caminhada",
+        "phrase": "Andou tão perto de Deus que deixou de ser visto na terra.",
+        "words": [
+          "caminhada",
+          "piedade",
+          "arrebatado",
+          "sumiço"
+        ],
+        "phrases": [
+          "Andou tão perto de Deus que deixou de ser visto na terra.",
+          "Não experimentou a morte, foi levado.",
+          "Geralmente associado e lembrado por caminhada ou céu."
+        ]
+      },
+      {
+        "name": "Matusalém",
+        "sub": "eden_diluvio",
+        "word": "longevidade",
+        "phrase": "Viveu mais anos do que qualquer outro homem registrado.",
+        "words": [
+          "longevidade",
+          "idade",
+          "ancião",
+          "recorde"
+        ],
+        "phrases": [
+          "Viveu mais anos do que qualquer outro homem registrado.",
+          "Sua idade virou sinônimo de pessoa muito velha.",
+          "Geralmente associado e lembrado por 969 anos ou velhice."
+        ]
+      },
+      {
+        "name": "Noé",
+        "sub": "eden_diluvio",
+        "word": "arca",
+        "phrase": "Construiu um grande barco em terra seca, sob zombaria.",
+        "words": [
+          "arca",
+          "obediência",
+          "chuva",
+          "construtor"
+        ],
+        "phrases": [
+          "Construiu um grande barco em terra seca, sob zombaria.",
+          "Soltou uma pomba para saber se as águas baixaram.",
+          "Geralmente associado e lembrado por arca ou arco-íris."
+        ]
+      },
+      {
+        "name": "Sem",
+        "sub": "eden_diluvio",
+        "word": "bênção",
+        "phrase": "Um dos três filhos que entraram no barco, dele descendem os semitas.",
+        "words": [
+          "bênção",
+          "semita",
+          "filho",
+          "herdeiro"
+        ],
+        "phrases": [
+          "Um dos três filhos que entraram no barco, dele descendem os semitas.",
+          "Cobriu o pai com respeito, junto do irmão Jafé.",
+          "Geralmente associado e lembrado por descendência ou bênção."
+        ]
+      },
+      {
+        "name": "Cam",
+        "sub": "eden_diluvio",
+        "word": "desrespeito",
+        "phrase": "Filho que viu o pai em situação constrangedora e contou aos irmãos.",
+        "words": [
+          "desrespeito",
+          "maldição",
+          "filho",
+          "vergonha"
+        ],
+        "phrases": [
+          "Filho que viu o pai em situação constrangedora e contou aos irmãos.",
+          "Seu filho Canaã recebeu uma maldição por causa do episódio.",
+          "Geralmente associado e lembrado por vinhedo ou maldição."
+        ]
+      },
+      {
+        "name": "Jafé",
+        "sub": "eden_diluvio",
+        "word": "expansão",
+        "phrase": "Filho mais novo do construtor do barco, ancestral de povos do norte.",
+        "words": [
+          "expansão",
+          "filho",
+          "irmão",
+          "linhagem"
+        ],
+        "phrases": [
+          "Filho mais novo do construtor do barco, ancestral de povos do norte.",
+          "Cobriu o pai de costas, junto com um irmão.",
+          "Geralmente associado e lembrado por descendência ou arca."
+        ]
+      },
+      {
+        "name": "Ninrode",
+        "sub": "eden_diluvio",
+        "word": "caçador",
+        "phrase": "Poderoso caçador diante do Senhor, fundador de reinos.",
+        "words": [
+          "caçador",
+          "torre",
+          "poder",
+          "reino"
+        ],
+        "phrases": [
+          "Poderoso caçador diante do Senhor, fundador de reinos.",
+          "Seu nome é ligado ao início das grandes cidades da Mesopotâmia.",
+          "Geralmente associado e lembrado por caçador ou Babel."
+        ]
+      },
+      {
+        "name": "Abraão",
+        "sub": "patriarcas",
+        "word": "obediência",
+        "phrase": "Deixou sua terra sem saber para onde ia, só confiando numa promessa.",
+        "words": [
+          "obediência",
+          "promessa",
+          "estrelas",
+          "nômade"
+        ],
+        "phrases": [
+          "Deixou sua terra sem saber para onde ia, só confiando numa promessa.",
+          "Quase sacrificou o filho tão esperado, mas um carneiro apareceu.",
+          "Geralmente associado e lembrado por estrelas ou promessa."
+        ]
+      },
+      {
+        "name": "Sara",
+        "sub": "patriarcas",
+        "word": "riso",
+        "phrase": "Riu ao ouvir que teria um filho aos noventa anos.",
+        "words": [
+          "riso",
+          "esperança",
+          "velhice",
+          "princesa"
+        ],
+        "phrases": [
+          "Riu ao ouvir que teria um filho aos noventa anos.",
+          "Esposa do pai de muitas nações.",
+          "Geralmente associado e lembrado por riso ou tenda."
+        ]
+      },
+      {
+        "name": "Agar",
+        "sub": "patriarcas",
+        "word": "deserto",
+        "phrase": "Serva egípcia expulsa que chorou no deserto com seu menino.",
+        "words": [
+          "deserto",
+          "serva",
+          "fonte",
+          "lamento"
+        ],
+        "phrases": [
+          "Serva egípcia expulsa que chorou no deserto com seu menino.",
+          "Ouviu uma voz que lhe mostrou um poço.",
+          "Geralmente associado e lembrado por deserto ou poço."
+        ]
+      },
+      {
+        "name": "Ismael",
+        "sub": "patriarcas",
+        "word": "arqueiro",
+        "phrase": "Filho primogênito do patriarca, nascido da serva.",
+        "words": [
+          "arqueiro",
+          "exilado",
+          "deserto",
+          "irmão"
+        ],
+        "phrases": [
+          "Filho primogênito do patriarca, nascido da serva.",
+          "Foi mandado embora quando o meio-irmão foi desmamado.",
+          "Geralmente associado e lembrado por arco ou deserto."
+        ]
+      },
+      {
+        "name": "Isaque",
+        "sub": "patriarcas",
+        "word": "riso",
+        "phrase": "Seu nome lembra um riso e carregou a lenha de seu próprio altar.",
+        "words": [
+          "riso",
+          "altar",
+          "poço",
+          "filho"
+        ],
+        "phrases": [
+          "Seu nome lembra um riso e carregou a lenha de seu próprio altar.",
+          "Foi enganado na bênção por um filho astuto.",
+          "Geralmente associado e lembrado por lenha ou poços."
+        ]
+      },
+      {
+        "name": "Rebeca",
+        "sub": "patriarcas",
+        "word": "camelos",
+        "phrase": "Ofereceu água a um estranho e a todos os seus camelos.",
+        "words": [
+          "camelos",
+          "água",
+          "esposa",
+          "astúcia"
+        ],
+        "phrases": [
+          "Ofereceu água a um estranho e a todos os seus camelos.",
+          "Ajudou o filho favorito a receber a bênção do pai.",
+          "Geralmente associado e lembrado por camelos ou poço."
+        ]
+      },
+      {
+        "name": "Esaú",
+        "sub": "patriarcas",
+        "word": "caça",
+        "phrase": "Vendeu seu direito de filho mais velho por um prato de comida.",
+        "words": [
+          "caça",
+          "lentilhas",
+          "primogenitura",
+          "peludo"
+        ],
+        "phrases": [
+          "Vendeu seu direito de filho mais velho por um prato de comida.",
+          "Ficou furioso ao ver a bênção ir para o irmão gêmeo.",
+          "Geralmente associado e lembrado por guisado ou caça."
+        ]
+      },
+      {
+        "name": "Jacó",
+        "sub": "patriarcas",
+        "word": "escada",
+        "phrase": "Sonhou com uma escada cheia de anjos subindo e descendo.",
+        "words": [
+          "escada",
+          "luta",
+          "astúcia",
+          "gêmeo"
+        ],
+        "phrases": [
+          "Sonhou com uma escada cheia de anjos subindo e descendo.",
+          "Lutou até o amanhecer e ganhou um novo nome.",
+          "Geralmente associado e lembrado por escada ou doze filhos."
+        ]
+      },
+      {
+        "name": "Lia",
+        "sub": "patriarcas",
+        "word": "véu",
+        "phrase": "Foi dada em casamento no lugar da irmã mais bela.",
+        "words": [
+          "véu",
+          "fecundidade",
+          "irmã",
+          "olhos"
+        ],
+        "phrases": [
+          "Foi dada em casamento no lugar da irmã mais bela.",
+          "Mãe de seis dos futuros doze tribos.",
+          "Geralmente associado e lembrado por véu ou filhos."
+        ]
+      },
+      {
+        "name": "Raquel",
+        "sub": "patriarcas",
+        "word": "pastora",
+        "phrase": "Jacó trabalhou sete anos para casar com ela.",
+        "words": [
+          "pastora",
+          "amor",
+          "beleza",
+          "ídolos"
+        ],
+        "phrases": [
+          "Jacó trabalhou sete anos para casar com ela.",
+          "Morreu ao dar à luz o caçula.",
+          "Geralmente associado e lembrado por pastora ou poço."
+        ]
+      },
+      {
+        "name": "Ló",
+        "sub": "patriarcas",
+        "word": "sobrinho",
+        "phrase": "Escapou de uma cidade condenada com as duas filhas.",
+        "words": [
+          "sobrinho",
+          "cidade",
+          "sal",
+          "fuga"
+        ],
+        "phrases": [
+          "Escapou de uma cidade condenada com as duas filhas.",
+          "Sua esposa virou uma estátua ao olhar para trás.",
+          "Geralmente associado e lembrado por Sodoma ou sal."
+        ]
+      },
+      {
+        "name": "Melquisedeque",
+        "sub": "patriarcas",
+        "word": "sacerdote",
+        "phrase": "Rei e sacerdote que abençoou o patriarca com pão e vinho.",
+        "words": [
+          "sacerdote",
+          "pão",
+          "rei",
+          "misterioso"
+        ],
+        "phrases": [
+          "Rei e sacerdote que abençoou o patriarca com pão e vinho.",
+          "Aparece rapidamente e é lembrado como figura sem genealogia.",
+          "Geralmente associado e lembrado por Salém ou dízimo."
+        ]
+      },
+      {
+        "name": "José do Egito",
+        "sub": "jose_egito",
+        "word": "túnica",
+        "phrase": "Teve sonhos em que os irmãos se curvavam diante dele.",
+        "words": [
+          "túnica",
+          "sonhos",
+          "cisterna",
+          "intérprete"
+        ],
+        "phrases": [
+          "Teve sonhos em que os irmãos se curvavam diante dele.",
+          "Foi vendido e tornou-se governador numa terra estrangeira.",
+          "Geralmente associado e lembrado por túnica colorida ou sonhos."
+        ]
+      },
+      {
+        "name": "Benjamim",
+        "sub": "jose_egito",
+        "word": "caçula",
+        "phrase": "Caçula cuja taça foi achada no saco de cereais.",
+        "words": [
+          "caçula",
+          "taça",
+          "reencontro",
+          "amado"
+        ],
+        "phrases": [
+          "Caçula cuja taça foi achada no saco de cereais.",
+          "Último filho de Raquel.",
+          "Geralmente associado e lembrado por taça ou caçula."
+        ]
+      },
+      {
+        "name": "Judá",
+        "sub": "jose_egito",
+        "word": "oferta",
+        "phrase": "Ofereceu-se como escravo no lugar do irmão mais novo.",
+        "words": [
+          "oferta",
+          "resgate",
+          "líder",
+          "irmão"
+        ],
+        "phrases": [
+          "Ofereceu-se como escravo no lugar do irmão mais novo.",
+          "Sugeriu vender o irmão em vez de matá-lo.",
+          "Geralmente associado e lembrado por tribo ou leão."
+        ]
+      },
+      {
+        "name": "Rúben",
+        "sub": "jose_egito",
+        "word": "primogênito",
+        "phrase": "Tentou salvar o irmão da cisterna, mas chegou tarde.",
+        "words": [
+          "primogênito",
+          "cisterna",
+          "culpa",
+          "hesitação"
+        ],
+        "phrases": [
+          "Tentou salvar o irmão da cisterna, mas chegou tarde.",
+          "Perdeu a primazia por um erro grave.",
+          "Geralmente associado e lembrado por primogênito ou cisterna."
+        ]
+      },
+      {
+        "name": "Potifar",
+        "sub": "jose_egito",
+        "word": "oficial",
+        "phrase": "Oficial do faraó que confiou a casa a um escravo hebreu.",
+        "words": [
+          "oficial",
+          "capitão",
+          "confiança",
+          "egípcio"
+        ],
+        "phrases": [
+          "Oficial do faraó que confiou a casa a um escravo hebreu.",
+          "Mandou prender o servidor depois de uma acusação.",
+          "Geralmente associado e lembrado por guarda ou casa."
+        ]
+      },
+      {
+        "name": "Esposa de Potifar",
+        "sub": "jose_egito",
+        "word": "acusação",
+        "phrase": "Agarrou o manto de um jovem e o acusou falsamente.",
+        "words": [
+          "acusação",
+          "manto",
+          "sedução",
+          "falsa"
+        ],
+        "phrases": [
+          "Agarrou o manto de um jovem e o acusou falsamente.",
+          "Seu testemunho mandou um inocente para a prisão.",
+          "Geralmente associado e lembrado por manto ou prisão."
+        ]
+      },
+      {
+        "name": "Copeiro do Faraó",
+        "sub": "jose_egito",
+        "word": "sonho",
+        "phrase": "Sonhou com uma videira e foi esquecido dois anos na prisão.",
+        "words": [
+          "sonho",
+          "videira",
+          "lembrança",
+          "esquecido"
+        ],
+        "phrases": [
+          "Sonhou com uma videira e foi esquecido dois anos na prisão.",
+          "Lembrou do intérprete de sonhos quando o rei teve pesadelos.",
+          "Geralmente associado e lembrado por taça ou videira."
+        ]
+      },
+      {
+        "name": "Padeiro do Faraó",
+        "sub": "jose_egito",
+        "word": "cestos",
+        "phrase": "Seu sonho com cestos de pão comidos por aves foi mau sinal.",
+        "words": [
+          "cestos",
+          "pássaros",
+          "sonho",
+          "forca"
+        ],
+        "phrases": [
+          "Seu sonho com cestos de pão comidos por aves foi mau sinal.",
+          "Teve um destino trágico na interpretação do prisioneiro.",
+          "Geralmente associado e lembrado por pães ou cestas."
+        ]
+      },
+      {
+        "name": "Faraó de José",
+        "sub": "jose_egito",
+        "word": "sonho",
+        "phrase": "Sonhou com vacas magras devorando vacas gordas.",
+        "words": [
+          "sonho",
+          "vacas",
+          "espigas",
+          "governante"
+        ],
+        "phrases": [
+          "Sonhou com vacas magras devorando vacas gordas.",
+          "Fez de um prisioneiro hebreu seu governador.",
+          "Geralmente associado e lembrado por vacas ou espigas."
+        ]
+      },
+      {
+        "name": "Efraim",
+        "sub": "jose_egito",
+        "word": "bênção",
+        "phrase": "Recebeu a bênção da mão direita mesmo sendo o caçula.",
+        "words": [
+          "bênção",
+          "neto",
+          "cruzadas",
+          "tribo"
+        ],
+        "phrases": [
+          "Recebeu a bênção da mão direita mesmo sendo o caçula.",
+          "Filho de José com uma egípcia.",
+          "Geralmente associado e lembrado por neto ou bênção."
+        ]
+      },
+      {
+        "name": "Manassés",
+        "sub": "jose_egito",
+        "word": "primogênito",
+        "phrase": "Seu nome lembra o esquecimento das dores.",
+        "words": [
+          "primogênito",
+          "neto",
+          "tribo",
+          "esquecimento"
+        ],
+        "phrases": [
+          "Seu nome lembra o esquecimento das dores.",
+          "Foi o neto mais velho abençoado com a mão esquerda.",
+          "Geralmente associado e lembrado por neto ou tribo."
+        ]
+      },
+      {
+        "name": "Moisés",
+        "sub": "exodo",
+        "word": "sarça",
+        "phrase": "Salvo num cesto no rio, libertou um povo escravizado.",
+        "words": [
+          "sarça",
+          "cajado",
+          "tábuas",
+          "libertador"
+        ],
+        "phrases": [
+          "Salvo num cesto no rio, libertou um povo escravizado.",
+          "Viu um arbusto que ardia sem se consumir.",
+          "Geralmente associado e lembrado por sarça ou mar."
+        ]
+      },
+      {
+        "name": "Arão",
+        "sub": "exodo",
+        "word": "intermediário",
+        "phrase": "Falou ao faraó em nome do irmão gago.",
+        "words": [
+          "intermediário",
+          "sacerdote",
+          "bezerro",
+          "cajado"
+        ],
+        "phrases": [
+          "Falou ao faraó em nome do irmão gago.",
+          "Fez um bezerro de ouro enquanto o líder estava no monte.",
+          "Geralmente associado e lembrado por cajado florido ou sacerdote."
+        ]
+      },
+      {
+        "name": "Miriã",
+        "sub": "exodo",
+        "word": "pandeiro",
+        "phrase": "Vigiou o cesto no rio e depois dançou com pandeiro.",
+        "words": [
+          "pandeiro",
+          "irmã",
+          "profetisa",
+          "lepra"
+        ],
+        "phrases": [
+          "Vigiou o cesto no rio e depois dançou com pandeiro.",
+          "Ficou doente por falar mal do irmão.",
+          "Geralmente associado e lembrado por pandeiro ou cesto."
+        ]
+      },
+      {
+        "name": "Zípora",
+        "sub": "exodo",
+        "word": "esposa",
+        "phrase": "Esposa midianita que agiu com rapidez para salvar o marido.",
+        "words": [
+          "esposa",
+          "circuncisão",
+          "midianita",
+          "pedra"
+        ],
+        "phrases": [
+          "Esposa midianita que agiu com rapidez para salvar o marido.",
+          "Filha de um sacerdote de Midiã.",
+          "Geralmente associado e lembrado por pastor ou pedra."
+        ]
+      },
+      {
+        "name": "Faraó do Êxodo",
+        "sub": "exodo",
+        "word": "pragas",
+        "phrase": "Endureceu o coração diante de dez desastres.",
+        "words": [
+          "pragas",
+          "teimosia",
+          "coração",
+          "rio"
+        ],
+        "phrases": [
+          "Endureceu o coração diante de dez desastres.",
+          "Perdeu os carros de guerra no mar.",
+          "Geralmente associado e lembrado por pragas ou carros."
+        ]
+      },
+      {
+        "name": "Jetro",
+        "sub": "exodo",
+        "word": "sogro",
+        "phrase": "Sugeriu ao genro dividir o trabalho de julgar.",
+        "words": [
+          "sogro",
+          "conselho",
+          "sacerdote",
+          "Midiã"
+        ],
+        "phrases": [
+          "Sugeriu ao genro dividir o trabalho de julgar.",
+          "Sacerdote de Midiã, pai de uma esposa.",
+          "Geralmente associado e lembrado por conselho ou juízes."
+        ]
+      },
+      {
+        "name": "Josué",
+        "sub": "exodo",
+        "word": "sucessor",
+        "phrase": "Sucedeu ao grande líder e entrou na terra prometida.",
+        "words": [
+          "sucessor",
+          "trombetas",
+          "muralha",
+          "espião"
+        ],
+        "phrases": [
+          "Sucedeu ao grande líder e entrou na terra prometida.",
+          "Mandou o sol parar no céu.",
+          "Geralmente associado e lembrado por Jericó ou sol."
+        ]
+      },
+      {
+        "name": "Calebe",
+        "sub": "exodo",
+        "word": "espião",
+        "phrase": "Dos doze espiões, um dos dois que acreditaram na conquista.",
+        "words": [
+          "espião",
+          "confiança",
+          "montanha",
+          "vigor"
+        ],
+        "phrases": [
+          "Dos doze espiões, um dos dois que acreditaram na conquista.",
+          "Aos oitenta e cinco anos ainda pediu uma montanha.",
+          "Geralmente associado e lembrado por espiões ou Hebrom."
+        ]
+      },
+      {
+        "name": "Corá",
+        "sub": "exodo",
+        "word": "rebelião",
+        "phrase": "Liderou uma revolta e a terra se abriu sob seus pés.",
+        "words": [
+          "rebelião",
+          "terra",
+          "incensário",
+          "revolta"
+        ],
+        "phrases": [
+          "Liderou uma revolta e a terra se abriu sob seus pés.",
+          "Quis tomar o lugar do sacerdócio.",
+          "Geralmente associado e lembrado por incenso ou abismo."
+        ]
+      },
+      {
+        "name": "Balaão",
+        "sub": "exodo",
+        "word": "jumenta",
+        "phrase": "Sua jumenta enxergou o anjo antes dele.",
+        "words": [
+          "jumenta",
+          "profeta",
+          "maldição",
+          "bênção"
+        ],
+        "phrases": [
+          "Sua jumenta enxergou o anjo antes dele.",
+          "Contratado para amaldiçoar, só conseguiu abençoar.",
+          "Geralmente associado e lembrado por jumenta ou anjo."
+        ]
+      },
+      {
+        "name": "Raabe",
+        "sub": "conquista_juizes",
+        "word": "cordão",
+        "phrase": "Escondeu espiões em sua casa sobre a muralha.",
+        "words": [
+          "cordão",
+          "escarlate",
+          "espiã",
+          "hospedeira"
+        ],
+        "phrases": [
+          "Escondeu espiões em sua casa sobre a muralha.",
+          "Sua casa foi poupada ao ser marcada por um fio vermelho.",
+          "Geralmente associado e lembrado por cordão ou Jericó."
+        ]
+      },
+      {
+        "name": "Acã",
+        "sub": "conquista_juizes",
+        "word": "espólio",
+        "phrase": "Escondeu objetos proibidos e trouxe derrota ao povo.",
+        "words": [
+          "espólio",
+          "ouro",
+          "roubo",
+          "vale"
+        ],
+        "phrases": [
+          "Escondeu objetos proibidos e trouxe derrota ao povo.",
+          "Foi apedrejado num vale.",
+          "Geralmente associado e lembrado por manto babilônico ou tenda."
+        ]
+      },
+      {
+        "name": "Débora",
+        "sub": "conquista_juizes",
+        "word": "palmeira",
+        "phrase": "Julgava o povo debaixo de uma palmeira.",
+        "words": [
+          "palmeira",
+          "juíza",
+          "canção",
+          "estratégia"
+        ],
+        "phrases": [
+          "Julgava o povo debaixo de uma palmeira.",
+          "Foi à guerra ao lado do general hesitante.",
+          "Geralmente associado e lembrado por palmeira ou cântico."
+        ]
+      },
+      {
+        "name": "Baraque",
+        "sub": "conquista_juizes",
+        "word": "general",
+        "phrase": "Só foi à batalha se a juíza fosse junto.",
+        "words": [
+          "general",
+          "hesitação",
+          "exército",
+          "carros"
+        ],
+        "phrases": [
+          "Só foi à batalha se a juíza fosse junto.",
+          "Venceu os carros de ferro, mas a honra foi para uma mulher.",
+          "Geralmente associado e lembrado por monte Tabor ou general."
+        ]
+      },
+      {
+        "name": "Jael",
+        "sub": "conquista_juizes",
+        "word": "estaca",
+        "phrase": "Ofereceu leite a um general cansado e o derrotou com uma estaca.",
+        "words": [
+          "estaca",
+          "tenda",
+          "leite",
+          "vitória"
+        ],
+        "phrases": [
+          "Ofereceu leite a um general cansado e o derrotou com uma estaca.",
+          "Era mulher de uma tenda de nômades.",
+          "Geralmente associado e lembrado por tenda ou martelo."
+        ]
+      },
+      {
+        "name": "Sísera",
+        "sub": "conquista_juizes",
+        "word": "general",
+        "phrase": "Fugiu a pé e se escondeu numa tenda.",
+        "words": [
+          "general",
+          "carros",
+          "fuga",
+          "tenda"
+        ],
+        "phrases": [
+          "Fugiu a pé e se escondeu numa tenda.",
+          "Comandou novecentos carros de ferro.",
+          "Geralmente associado e lembrado por carros ou leite."
+        ]
+      },
+      {
+        "name": "Gideão",
+        "sub": "conquista_juizes",
+        "word": "trombetas",
+        "phrase": "Pediu sinais com um tosão de lã molhado e seco.",
+        "words": [
+          "trombetas",
+          "lâmpadas",
+          "trezentos",
+          "tosão"
+        ],
+        "phrases": [
+          "Pediu sinais com um tosão de lã molhado e seco.",
+          "Venceu com trezentos homens, jarros e tochas.",
+          "Geralmente associado e lembrado por tosão ou jarros."
+        ]
+      },
+      {
+        "name": "Jefté",
+        "sub": "conquista_juizes",
+        "word": "voto",
+        "phrase": "Fez uma promessa precipitada antes da batalha.",
+        "words": [
+          "voto",
+          "filha",
+          "guerreiro",
+          "promessa"
+        ],
+        "phrases": [
+          "Fez uma promessa precipitada antes da batalha.",
+          "Era filho de uma prostituta e foi expulso pelos irmãos.",
+          "Geralmente associado e lembrado por voto ou Gileade."
+        ]
+      },
+      {
+        "name": "Eúde",
+        "sub": "conquista_juizes",
+        "word": "canhoto",
+        "phrase": "Juiz canhoto que escondeu uma espada curta sob a roupa.",
+        "words": [
+          "canhoto",
+          "punhal",
+          "rei",
+          "gordo"
+        ],
+        "phrases": [
+          "Juiz canhoto que escondeu uma espada curta sob a roupa.",
+          "Libertou o povo de um rei moabita.",
+          "Geralmente associado e lembrado por canhoto ou punhal."
+        ]
+      },
+      {
+        "name": "Abimeleque",
+        "sub": "conquista_juizes",
+        "word": "usurpador",
+        "phrase": "Matou setenta irmãos para tomar o poder.",
+        "words": [
+          "usurpador",
+          "pedra",
+          "torre",
+          "filho"
+        ],
+        "phrases": [
+          "Matou setenta irmãos para tomar o poder.",
+          "Morreu quando uma mulher jogou uma pedra de moinho.",
+          "Geralmente associado e lembrado por moinho ou torre."
+        ]
+      },
+      {
+        "name": "Sansão",
+        "sub": "sansao_dalila",
+        "word": "cabelo",
+        "phrase": "Sua força estava nos cabelos longos que nunca foram cortados.",
+        "words": [
+          "cabelo",
+          "força",
+          "leão",
+          "nazireu"
+        ],
+        "phrases": [
+          "Sua força estava nos cabelos longos que nunca foram cortados.",
+          "Derrubou o templo com as próprias mãos.",
+          "Geralmente associado e lembrado por cabelo ou colunas."
+        ]
+      },
+      {
+        "name": "Dalila",
+        "sub": "sansao_dalila",
+        "word": "traição",
+        "phrase": "Insistiu até descobrir o segredo da força de seu amante.",
+        "words": [
+          "traição",
+          "navalha",
+          "segredo",
+          "filisteia"
+        ],
+        "phrases": [
+          "Insistiu até descobrir o segredo da força de seu amante.",
+          "Foi paga com moedas de prata pelos governantes.",
+          "Geralmente associado e lembrado por tesoura ou prata."
+        ]
+      },
+      {
+        "name": "Manoá",
+        "sub": "sansao_dalila",
+        "word": "pai",
+        "phrase": "Perguntou ao mensageiro celestial como criar o filho prometido.",
+        "words": [
+          "pai",
+          "anjo",
+          "oferta",
+          "promessa"
+        ],
+        "phrases": [
+          "Perguntou ao mensageiro celestial como criar o filho prometido.",
+          "Viu um anjo subir nas chamas do sacrifício.",
+          "Geralmente associado e lembrado por anjo ou altar."
+        ]
+      },
+      {
+        "name": "Mulher de Timna",
+        "sub": "sansao_dalila",
+        "word": "enigma",
+        "phrase": "Chorou por sete dias até arrancar a resposta de um enigma.",
+        "words": [
+          "enigma",
+          "casamento",
+          "choro",
+          "filisteia"
+        ],
+        "phrases": [
+          "Chorou por sete dias até arrancar a resposta de um enigma.",
+          "Seu casamento terminou em tragédia e vingança.",
+          "Geralmente associado e lembrado por enigma ou banquete."
+        ]
+      },
+      {
+        "name": "Príncipes Filisteus",
+        "sub": "sansao_dalila",
+        "word": "governantes",
+        "phrase": "Governantes que ofereceram prata pela traição.",
+        "words": [
+          "governantes",
+          "prata",
+          "cegueira",
+          "festa"
+        ],
+        "phrases": [
+          "Governantes que ofereceram prata pela traição.",
+          "Fizeram festa no templo enquanto o prisioneiro cego virava moinho.",
+          "Geralmente associado e lembrado por prata ou templo."
+        ]
+      },
+      {
+        "name": "Dagom",
+        "sub": "sansao_dalila",
+        "word": "ídolo",
+        "phrase": "Deus filisteu cuja estátua caiu diante de uma arca.",
+        "words": [
+          "ídolo",
+          "peixe",
+          "templo",
+          "deus"
+        ],
+        "phrases": [
+          "Deus filisteu cuja estátua caiu diante de uma arca.",
+          "Seu templo foi o palco da queda final de um juiz.",
+          "Geralmente associado e lembrado por templo ou ídolo."
+        ]
+      },
+      {
+        "name": "Rute",
+        "sub": "rute_samuel_saul",
+        "word": "lealdade",
+        "phrase": "Disse que o povo da sogra seria o seu povo.",
+        "words": [
+          "lealdade",
+          "espigas",
+          "estrangeira",
+          "colheita"
+        ],
+        "phrases": [
+          "Disse que o povo da sogra seria o seu povo.",
+          "Colhia espigas nos campos para sustentar a família.",
+          "Geralmente associado e lembrado por espigas ou Moabe."
+        ]
+      },
+      {
+        "name": "Noemi",
+        "sub": "rute_samuel_saul",
+        "word": "sogra",
+        "phrase": "Pediu que a chamassem de Mara, por causa da amargura.",
+        "words": [
+          "sogra",
+          "amargura",
+          "retorno",
+          "viúva"
+        ],
+        "phrases": [
+          "Pediu que a chamassem de Mara, por causa da amargura.",
+          "Voltou a Belém sem marido e sem filhos.",
+          "Geralmente associado e lembrado por viúva ou Belém."
+        ]
+      },
+      {
+        "name": "Boaz",
+        "sub": "rute_samuel_saul",
+        "word": "resgatador",
+        "phrase": "Deixou propositalmente espigas para uma moabita colher.",
+        "words": [
+          "resgatador",
+          "campo",
+          "bondade",
+          "parente"
+        ],
+        "phrases": [
+          "Deixou propositalmente espigas para uma moabita colher.",
+          "Foi o parente que resgatou a família.",
+          "Geralmente associado e lembrado por campo ou sandália."
+        ]
+      },
+      {
+        "name": "Ana",
+        "sub": "rute_samuel_saul",
+        "word": "oração",
+        "phrase": "Orava tão intensamente que o sacerdote pensou que estivesse embriagada.",
+        "words": [
+          "oração",
+          "templo",
+          "lágrimas",
+          "promessa"
+        ],
+        "phrases": [
+          "Orava tão intensamente que o sacerdote pensou que estivesse embriagada.",
+          "Prometeu dedicar o filho tão esperado.",
+          "Geralmente associado e lembrado por lágrimas ou templo."
+        ]
+      },
+      {
+        "name": "Eli",
+        "sub": "rute_samuel_saul",
+        "word": "sacerdote",
+        "phrase": "Sacerdote idoso que caiu da cadeira ao saber da perda da arca.",
+        "words": [
+          "sacerdote",
+          "cegueira",
+          "filhos",
+          "cadeira"
+        ],
+        "phrases": [
+          "Sacerdote idoso que caiu da cadeira ao saber da perda da arca.",
+          "Criou um menino que ouviu a voz à noite.",
+          "Geralmente associado e lembrado por cadeira ou Siló."
+        ]
+      },
+      {
+        "name": "Samuel",
+        "sub": "rute_samuel_saul",
+        "word": "voz",
+        "phrase": "Ouviu a voz ainda menino e respondeu: fala, que teu servo ouve.",
+        "words": [
+          "voz",
+          "noite",
+          "ungidor",
+          "profeta"
+        ],
+        "phrases": [
+          "Ouviu a voz ainda menino e respondeu: fala, que teu servo ouve.",
+          "Ungiu dois reis com óleo.",
+          "Geralmente associado e lembrado por óleo ou chamado."
+        ]
+      },
+      {
+        "name": "Saul",
+        "sub": "rute_samuel_saul",
+        "word": "coroa",
+        "phrase": "Primeiro rei, alto, que acabou perseguindo seu sucessor.",
+        "words": [
+          "coroa",
+          "lança",
+          "ciúmes",
+          "rei"
+        ],
+        "phrases": [
+          "Primeiro rei, alto, que acabou perseguindo seu sucessor.",
+          "Consultou uma mulher que falava com mortos.",
+          "Geralmente associado e lembrado por lança ou Gilboa."
+        ]
+      },
+      {
+        "name": "Jônatas",
+        "sub": "rute_samuel_saul",
+        "word": "amizade",
+        "phrase": "Príncipe que protegeu o melhor amigo do próprio pai.",
+        "words": [
+          "amizade",
+          "arco",
+          "aliança",
+          "príncipe"
+        ],
+        "phrases": [
+          "Príncipe que protegeu o melhor amigo do próprio pai.",
+          "Deu sua túnica e seu arco como sinal de aliança.",
+          "Geralmente associado e lembrado por arco ou amizade."
+        ]
+      },
+      {
+        "name": "Bruxa de Endor",
+        "sub": "rute_samuel_saul",
+        "word": "necromante",
+        "phrase": "Invocou um profeta falecido a pedido de um rei desesperado.",
+        "words": [
+          "necromante",
+          "sombra",
+          "consulta",
+          "noite"
+        ],
+        "phrases": [
+          "Invocou um profeta falecido a pedido de um rei desesperado.",
+          "Vivia numa vila onde adivinhação era proibida.",
+          "Geralmente associado e lembrado por sombra ou caverna."
+        ]
+      },
+      {
+        "name": "Davi",
+        "sub": "davi_golias",
+        "word": "funda",
+        "phrase": "Pastor que derrubou um gigante com uma pedra.",
+        "words": [
+          "funda",
+          "harpa",
+          "pastor",
+          "salmos"
+        ],
+        "phrases": [
+          "Pastor que derrubou um gigante com uma pedra.",
+          "Compôs cânticos e tocava para acalmar o rei.",
+          "Geralmente associado e lembrado por funda ou harpa."
+        ]
+      },
+      {
+        "name": "Golias",
+        "sub": "davi_golias",
+        "word": "gigante",
+        "phrase": "Desafiou o exército por quarenta dias.",
+        "words": [
+          "gigante",
+          "armadura",
+          "desafio",
+          "filisteu"
+        ],
+        "phrases": [
+          "Desafiou o exército por quarenta dias.",
+          "Tinha quase três metros e vestia armadura de bronze.",
+          "Geralmente associado e lembrado por gigante ou pedra."
+        ]
+      },
+      {
+        "name": "Jessé",
+        "sub": "davi_golias",
+        "word": "pai",
+        "phrase": "Pai de oito filhos, e o caçula cuidava das ovelhas.",
+        "words": [
+          "pai",
+          "oitavo",
+          "Belém",
+          "ovelhas"
+        ],
+        "phrases": [
+          "Pai de oito filhos, e o caçula cuidava das ovelhas.",
+          "Seu nome fica ligado a uma raiz profética.",
+          "Geralmente associado e lembrado por Belém ou filhos."
+        ]
+      },
+      {
+        "name": "Mical",
+        "sub": "davi_golias",
+        "word": "janela",
+        "phrase": "Ajudou o marido a fugir descendo por uma janela.",
+        "words": [
+          "janela",
+          "filha",
+          "esposa",
+          "riso"
+        ],
+        "phrases": [
+          "Ajudou o marido a fugir descendo por uma janela.",
+          "Zombou dele ao vê-lo dançar diante da arca.",
+          "Geralmente associado e lembrado por janela ou dança."
+        ]
+      },
+      {
+        "name": "Abigail",
+        "sub": "davi_golias",
+        "word": "sábia",
+        "phrase": "Levou pães e vinho para evitar um massacre.",
+        "words": [
+          "sábia",
+          "pão",
+          "paz",
+          "esposa"
+        ],
+        "phrases": [
+          "Levou pães e vinho para evitar um massacre.",
+          "Foi inteligente onde o marido foi tolo.",
+          "Geralmente associado e lembrado por jumentos ou paz."
+        ]
+      },
+      {
+        "name": "Bate-Seba",
+        "sub": "davi_golias",
+        "word": "banho",
+        "phrase": "Foi vista tomando banho do terraço de um palácio.",
+        "words": [
+          "banho",
+          "esposa",
+          "mãe",
+          "terraço"
+        ],
+        "phrases": [
+          "Foi vista tomando banho do terraço de um palácio.",
+          "Mãe do rei que construiu o templo.",
+          "Geralmente associado e lembrado por terraço ou banho."
+        ]
+      },
+      {
+        "name": "Urias",
+        "sub": "davi_golias",
+        "word": "soldado",
+        "phrase": "Recusou-se a ir para casa enquanto seus companheiros estavam em campo.",
+        "words": [
+          "soldado",
+          "lealdade",
+          "guerra",
+          "heteu"
+        ],
+        "phrases": [
+          "Recusou-se a ir para casa enquanto seus companheiros estavam em campo.",
+          "Foi enviado à linha de frente com uma carta fatal.",
+          "Geralmente associado e lembrado por carta ou soldado."
+        ]
+      },
+      {
+        "name": "Natã",
+        "sub": "davi_golias",
+        "word": "parábola",
+        "phrase": "Contou a história da ovelhinha de um pobre para confrontar o rei.",
+        "words": [
+          "parábola",
+          "profeta",
+          "ovelha",
+          "repreensão"
+        ],
+        "phrases": [
+          "Contou a história da ovelhinha de um pobre para confrontar o rei.",
+          "Disse ao monarca: tu és o homem.",
+          "Geralmente associado e lembrado por ovelhinha ou repreensão."
+        ]
+      },
+      {
+        "name": "Absalão",
+        "sub": "davi_golias",
+        "word": "cabelo",
+        "phrase": "Seu cabelo ficou preso nos galhos de uma árvore.",
+        "words": [
+          "cabelo",
+          "rebelião",
+          "carvalho",
+          "filho"
+        ],
+        "phrases": [
+          "Seu cabelo ficou preso nos galhos de uma árvore.",
+          "Conspirou contra o próprio pai.",
+          "Geralmente associado e lembrado por cabelo ou carvalho."
+        ]
+      },
+      {
+        "name": "Joabe",
+        "sub": "davi_golias",
+        "word": "general",
+        "phrase": "Comandante do exército que não hesitava em agir.",
+        "words": [
+          "general",
+          "lança",
+          "comandante",
+          "frio"
+        ],
+        "phrases": [
+          "Comandante do exército que não hesitava em agir.",
+          "Matou o filho rebelde mesmo contra ordens.",
+          "Geralmente associado e lembrado por comandante ou lança."
+        ]
+      },
+      {
+        "name": "Mefibosete",
+        "sub": "davi_golias",
+        "word": "coxo",
+        "phrase": "Neto do primeiro rei, manco desde a infância.",
+        "words": [
+          "coxo",
+          "mesa",
+          "herdeiro",
+          "bondade"
+        ],
+        "phrases": [
+          "Neto do primeiro rei, manco desde a infância.",
+          "Foi convidado a comer sempre à mesa real.",
+          "Geralmente associado e lembrado por mesa ou manco."
+        ]
+      },
+      {
+        "name": "Salomão",
+        "sub": "salomao_reis",
+        "word": "sabedoria",
+        "phrase": "Mandou dividir uma criança ao meio para descobrir a mãe verdadeira.",
+        "words": [
+          "sabedoria",
+          "templo",
+          "bebê",
+          "rei"
+        ],
+        "phrases": [
+          "Mandou dividir uma criança ao meio para descobrir a mãe verdadeira.",
+          "Pediu sabedoria em vez de riquezas.",
+          "Geralmente associado e lembrado por templo ou sabedoria."
+        ]
+      },
+      {
+        "name": "Rainha de Sabá",
+        "sub": "salomao_reis",
+        "word": "visita",
+        "phrase": "Viajou de longe para testar o rei com perguntas difíceis.",
+        "words": [
+          "visita",
+          "enigmas",
+          "presentes",
+          "especiarias"
+        ],
+        "phrases": [
+          "Viajou de longe para testar o rei com perguntas difíceis.",
+          "Disse que nem a metade lhe havia sido contada.",
+          "Geralmente associado e lembrado por especiarias ou camelos."
+        ]
+      },
+      {
+        "name": "Roboão",
+        "sub": "salomao_reis",
+        "word": "arrogância",
+        "phrase": "Ouviu os jovens e aumentou o peso dos impostos.",
+        "words": [
+          "arrogância",
+          "impostos",
+          "conselheiros",
+          "divisão"
+        ],
+        "phrases": [
+          "Ouviu os jovens e aumentou o peso dos impostos.",
+          "Seu reino dividiu-se em dois.",
+          "Geralmente associado e lembrado por jovens ou divisão."
+        ]
+      },
+      {
+        "name": "Jeroboão",
+        "sub": "salomao_reis",
+        "word": "bezerros",
+        "phrase": "Liderou dez tribos e colocou bezerros de ouro em santuários.",
+        "words": [
+          "bezerros",
+          "divisão",
+          "norte",
+          "rebelde"
+        ],
+        "phrases": [
+          "Liderou dez tribos e colocou bezerros de ouro em santuários.",
+          "Primeiro rei do reino do norte.",
+          "Geralmente associado e lembrado por bezerros ou norte."
+        ]
+      },
+      {
+        "name": "Hirão",
+        "sub": "salomao_reis",
+        "word": "cedro",
+        "phrase": "Rei de Tiro que enviou cedros para a construção.",
+        "words": [
+          "cedro",
+          "amigo",
+          "madeira",
+          "aliado"
+        ],
+        "phrases": [
+          "Rei de Tiro que enviou cedros para a construção.",
+          "Foi aliado de Davi e de seu filho.",
+          "Geralmente associado e lembrado por cedro ou Tiro."
+        ]
+      },
+      {
+        "name": "Acabe",
+        "sub": "salomao_reis",
+        "word": "vinha",
+        "phrase": "Desejou a vinha de um vizinho e consentiu com um crime.",
+        "words": [
+          "vinha",
+          "esposa",
+          "idolatria",
+          "rei"
+        ],
+        "phrases": [
+          "Desejou a vinha de um vizinho e consentiu com um crime.",
+          "Rei do norte casado com uma princesa fenícia.",
+          "Geralmente associado e lembrado por vinha ou Samaria."
+        ]
+      },
+      {
+        "name": "Jezabel",
+        "sub": "salomao_reis",
+        "word": "baal",
+        "phrase": "Perseguiu profetas e promoveu um deus de tempestade.",
+        "words": [
+          "baal",
+          "sacerdotes",
+          "janela",
+          "cães"
+        ],
+        "phrases": [
+          "Perseguiu profetas e promoveu um deus de tempestade.",
+          "Foi jogada de uma janela.",
+          "Geralmente associado e lembrado por cães ou janela."
+        ]
+      },
+      {
+        "name": "Nabote",
+        "sub": "salomao_reis",
+        "word": "vinha",
+        "phrase": "Recusou vender a herança dos pais.",
+        "words": [
+          "vinha",
+          "herança",
+          "recusa",
+          "pedras"
+        ],
+        "phrases": [
+          "Recusou vender a herança dos pais.",
+          "Foi condenado por falsas testemunhas.",
+          "Geralmente associado e lembrado por vinha ou pedras."
+        ]
+      },
+      {
+        "name": "Ben-Hadade",
+        "sub": "salomao_reis",
+        "word": "rei",
+        "phrase": "Rei de Damasco que cercou a capital do norte.",
+        "words": [
+          "rei",
+          "cerco",
+          "guerra",
+          "Arã"
+        ],
+        "phrases": [
+          "Rei de Damasco que cercou a capital do norte.",
+          "Foi poupado pelo rei de Israel numa batalha.",
+          "Geralmente associado e lembrado por Damasco ou cerco."
+        ]
+      },
+      {
+        "name": "Elias",
+        "sub": "profetas_at",
+        "word": "corvos",
+        "phrase": "Foi alimentado por aves no deserto.",
+        "words": [
+          "corvos",
+          "fogo",
+          "carro",
+          "Carmelo"
+        ],
+        "phrases": [
+          "Foi alimentado por aves no deserto.",
+          "Subiu ao céu num redemoinho com carro de fogo.",
+          "Geralmente associado e lembrado por corvos ou carruagem."
+        ]
+      },
+      {
+        "name": "Eliseu",
+        "sub": "profetas_at",
+        "word": "manto",
+        "phrase": "Recebeu o manto de seu mestre.",
+        "words": [
+          "manto",
+          "machado",
+          "óleo",
+          "sucessor"
+        ],
+        "phrases": [
+          "Recebeu o manto de seu mestre.",
+          "Fez um machado de ferro flutuar.",
+          "Geralmente associado e lembrado por manto ou óleo."
+        ]
+      },
+      {
+        "name": "Naamã",
+        "sub": "profetas_at",
+        "word": "lepra",
+        "phrase": "General que quase recusou curar-se num rio pequeno.",
+        "words": [
+          "lepra",
+          "rio",
+          "banho",
+          "general"
+        ],
+        "phrases": [
+          "General que quase recusou curar-se num rio pequeno.",
+          "Mergulhou sete vezes e sua pele ficou como a de criança.",
+          "Geralmente associado e lembrado por Jordão ou sete."
+        ]
+      },
+      {
+        "name": "Geazi",
+        "sub": "profetas_at",
+        "word": "ganância",
+        "phrase": "Mentiu para ficar com presentes que o mestre recusara.",
+        "words": [
+          "ganância",
+          "lepra",
+          "servo",
+          "moedas"
+        ],
+        "phrases": [
+          "Mentiu para ficar com presentes que o mestre recusara.",
+          "Herdou a doença que o outro curou.",
+          "Geralmente associado e lembrado por presentes ou pele."
+        ]
+      },
+      {
+        "name": "Jonas",
+        "sub": "profetas_at",
+        "word": "peixe",
+        "phrase": "Fugiu de uma missão e passou três dias numa criatura marinha.",
+        "words": [
+          "peixe",
+          "fuga",
+          "Nínive",
+          "aboboreira"
+        ],
+        "phrases": [
+          "Fugiu de uma missão e passou três dias numa criatura marinha.",
+          "Ficou irritado quando uma cidade se arrependeu.",
+          "Geralmente associado e lembrado por baleia ou Társis."
+        ]
+      },
+      {
+        "name": "Isaías",
+        "sub": "profetas_at",
+        "word": "carvão",
+        "phrase": "Teve os lábios purificados por uma brasa.",
+        "words": [
+          "carvão",
+          "visão",
+          "Emanuel",
+          "lábios"
+        ],
+        "phrases": [
+          "Teve os lábios purificados por uma brasa.",
+          "Anunciou um menino chamado Deus conosco.",
+          "Geralmente associado e lembrado por brasa ou visão."
+        ]
+      },
+      {
+        "name": "Jeremias",
+        "sub": "profetas_at",
+        "word": "lágrimas",
+        "phrase": "Chamado de profeta chorão, ainda era jovem ao ser chamado.",
+        "words": [
+          "lágrimas",
+          "cinto",
+          "oleiro",
+          "jovem"
+        ],
+        "phrases": [
+          "Chamado de profeta chorão, ainda era jovem ao ser chamado.",
+          "Foi lançado numa cisterna de lama.",
+          "Geralmente associado e lembrado por cisterna ou lágrimas."
+        ]
+      },
+      {
+        "name": "Ezequiel",
+        "sub": "profetas_at",
+        "word": "ossos",
+        "phrase": "Viu um vale de ossos secos voltar à vida.",
+        "words": [
+          "ossos",
+          "vale",
+          "visão",
+          "rodas"
+        ],
+        "phrases": [
+          "Viu um vale de ossos secos voltar à vida.",
+          "Teve visões de rodas dentro de rodas.",
+          "Geralmente associado e lembrado por ossos ou rodas."
+        ]
+      },
+      {
+        "name": "Oseias",
+        "sub": "profetas_at",
+        "word": "casamento",
+        "phrase": "Casou-se com uma mulher infiel para ilustrar o amor persistente.",
+        "words": [
+          "casamento",
+          "infiel",
+          "amor",
+          "fidelidade"
+        ],
+        "phrases": [
+          "Casou-se com uma mulher infiel para ilustrar o amor persistente.",
+          "Seus filhos receberam nomes simbólicos.",
+          "Geralmente associado e lembrado por Gômer ou fidelidade."
+        ]
+      },
+      {
+        "name": "Daniel",
+        "sub": "daniel_ester",
+        "word": "leões",
+        "phrase": "Passou a noite com feras famintas sem ser ferido.",
+        "words": [
+          "leões",
+          "sonho",
+          "oração",
+          "Babilônia"
+        ],
+        "phrases": [
+          "Passou a noite com feras famintas sem ser ferido.",
+          "Interpretou uma escrita misteriosa na parede.",
+          "Geralmente associado e lembrado por covil ou leões."
+        ]
+      },
+      {
+        "name": "Sadraque",
+        "sub": "daniel_ester",
+        "word": "fornalha",
+        "phrase": "Recusou reverenciar uma estátua e foi lançado no fogo.",
+        "words": [
+          "fornalha",
+          "chamas",
+          "amigos",
+          "recusa"
+        ],
+        "phrases": [
+          "Recusou reverenciar uma estátua e foi lançado no fogo.",
+          "Saiu ileso, sem cheiro de fumaça.",
+          "Geralmente associado e lembrado por fornalha ou estátua."
+        ]
+      },
+      {
+        "name": "Mesaque",
+        "sub": "daniel_ester",
+        "word": "fornalha",
+        "phrase": "Um dos três jovens que enfrentaram o rei da Babilônia.",
+        "words": [
+          "fornalha",
+          "companheiro",
+          "fogo",
+          "lealdade"
+        ],
+        "phrases": [
+          "Um dos três jovens que enfrentaram o rei da Babilônia.",
+          "Foi renomeado na corte estrangeira.",
+          "Geralmente associado e lembrado por fornalha ou estátua."
+        ]
+      },
+      {
+        "name": "Abede-Nego",
+        "sub": "daniel_ester",
+        "word": "fornalha",
+        "phrase": "Viu uma quarta figura caminhando entre as chamas.",
+        "words": [
+          "fornalha",
+          "quarto",
+          "estátua",
+          "lealdade"
+        ],
+        "phrases": [
+          "Viu uma quarta figura caminhando entre as chamas.",
+          "Mesmo ameaçado, disse que seu Deus os poderia livrar.",
+          "Geralmente associado e lembrado por fornalha ou estátua."
+        ]
+      },
+      {
+        "name": "Nabucodonosor",
+        "sub": "daniel_ester",
+        "word": "rei",
+        "phrase": "Comeu capim como boi por um tempo.",
+        "words": [
+          "rei",
+          "estátua",
+          "loucura",
+          "sonho"
+        ],
+        "phrases": [
+          "Comeu capim como boi por um tempo.",
+          "Sonhou com uma estátua de vários metais.",
+          "Geralmente associado e lembrado por estátua ou Babilônia."
+        ]
+      },
+      {
+        "name": "Belsazar",
+        "sub": "daniel_ester",
+        "word": "banquete",
+        "phrase": "Viu dedos escrevendo numa parede durante uma festa.",
+        "words": [
+          "banquete",
+          "mão",
+          "parede",
+          "festa"
+        ],
+        "phrases": [
+          "Viu dedos escrevendo numa parede durante uma festa.",
+          "Usou taças do templo em sua orgia.",
+          "Geralmente associado e lembrado por escrita ou taças."
+        ]
+      },
+      {
+        "name": "Dario",
+        "sub": "daniel_ester",
+        "word": "decreto",
+        "phrase": "Assinou uma lei que prejudicou seu melhor conselheiro.",
+        "words": [
+          "decreto",
+          "cova",
+          "rei",
+          "lamento"
+        ],
+        "phrases": [
+          "Assinou uma lei que prejudicou seu melhor conselheiro.",
+          "Passou a noite sem dormir preocupado.",
+          "Geralmente associado e lembrado por decreto ou selo."
+        ]
+      },
+      {
+        "name": "Ester",
+        "sub": "daniel_ester",
+        "word": "rainha",
+        "phrase": "Arriscou a vida ao aparecer diante do rei sem ser chamada.",
+        "words": [
+          "rainha",
+          "coragem",
+          "jejum",
+          "concurso"
+        ],
+        "phrases": [
+          "Arriscou a vida ao aparecer diante do rei sem ser chamada.",
+          "Revelou ser do povo que seria destruído.",
+          "Geralmente associado e lembrado por rainha ou jejum."
+        ]
+      },
+      {
+        "name": "Mardoqueu",
+        "sub": "daniel_ester",
+        "word": "primo",
+        "phrase": "Descobriu uma conspiração e foi honrado num cavalo real.",
+        "words": [
+          "primo",
+          "porta",
+          "cavalo",
+          "lealdade"
+        ],
+        "phrases": [
+          "Descobriu uma conspiração e foi honrado num cavalo real.",
+          "Criou a prima órfã como filha.",
+          "Geralmente associado e lembrado por cavalo ou porta."
+        ]
+      },
+      {
+        "name": "Hamã",
+        "sub": "daniel_ester",
+        "word": "forca",
+        "phrase": "Construiu uma forca para o inimigo e acabou nela.",
+        "words": [
+          "forca",
+          "ódio",
+          "conselheiro",
+          "edito"
+        ],
+        "phrases": [
+          "Construiu uma forca para o inimigo e acabou nela.",
+          "Conseguiu uma lei para exterminar um povo.",
+          "Geralmente associado e lembrado por forca ou sorte."
+        ]
+      },
+      {
+        "name": "Assuero",
+        "sub": "daniel_ester",
+        "word": "rei",
+        "phrase": "Rei persa que escolheu uma nova rainha entre muitas jovens.",
+        "words": [
+          "rei",
+          "rainha",
+          "festa",
+          "Pérsia"
+        ],
+        "phrases": [
+          "Rei persa que escolheu uma nova rainha entre muitas jovens.",
+          "Perdeu o sono e mandou ler os registros.",
+          "Geralmente associado e lembrado por Pérsia ou cetro."
+        ]
+      },
+      {
+        "name": "Neemias",
+        "sub": "daniel_ester",
+        "word": "muralha",
+        "phrase": "Copeiro do rei que voltou para reconstruir muros.",
+        "words": [
+          "muralha",
+          "copeiro",
+          "reconstrução",
+          "trombeta"
+        ],
+        "phrases": [
+          "Copeiro do rei que voltou para reconstruir muros.",
+          "Trabalhou com uma mão na obra e outra na arma.",
+          "Geralmente associado e lembrado por muralha ou Jerusalém."
+        ]
+      },
+      {
+        "name": "Esdras",
+        "sub": "daniel_ester",
+        "word": "escriba",
+        "phrase": "Leu o livro da lei diante de todo o povo.",
+        "words": [
+          "escriba",
+          "lei",
+          "leitura",
+          "retorno"
+        ],
+        "phrases": [
+          "Leu o livro da lei diante de todo o povo.",
+          "Liderou um retorno de exilados.",
+          "Geralmente associado e lembrado por rolo ou escriba."
+        ]
+      },
+      {
+        "name": "Jó",
+        "sub": "jo_provacao",
+        "word": "paciência",
+        "phrase": "Perdeu filhos, bens e saúde, mas manteve a fé.",
+        "words": [
+          "paciência",
+          "perdas",
+          "cinzas",
+          "sofrimento"
+        ],
+        "phrases": [
+          "Perdeu filhos, bens e saúde, mas manteve a fé.",
+          "Foi desafiado por uma conversa nos céus.",
+          "Geralmente associado e lembrado por paciência ou cinzas."
+        ]
+      },
+      {
+        "name": "Esposa de Jó",
+        "sub": "jo_provacao",
+        "word": "desespero",
+        "phrase": "Sugeriu ao marido amaldiçoar a Deus e morrer.",
+        "words": [
+          "desespero",
+          "amarga",
+          "conselho",
+          "cinzas"
+        ],
+        "phrases": [
+          "Sugeriu ao marido amaldiçoar a Deus e morrer.",
+          "Perdeu todos os filhos num dia.",
+          "Geralmente associado e lembrado por amargura ou conselho."
+        ]
+      },
+      {
+        "name": "Elifaz",
+        "sub": "jo_provacao",
+        "word": "amigo",
+        "phrase": "Amigo que acusou o sofredor de ter pecado.",
+        "words": [
+          "amigo",
+          "discurso",
+          "sombra",
+          "acusação"
+        ],
+        "phrases": [
+          "Amigo que acusou o sofredor de ter pecado.",
+          "Descreveu uma visão noturna que gelou seu corpo.",
+          "Geralmente associado e lembrado por visão ou discurso."
+        ]
+      },
+      {
+        "name": "Bildade",
+        "sub": "jo_provacao",
+        "word": "amigo",
+        "phrase": "Defendeu que o sofrimento sempre vem de culpa.",
+        "words": [
+          "amigo",
+          "tradição",
+          "retribuição",
+          "discurso"
+        ],
+        "phrases": [
+          "Defendeu que o sofrimento sempre vem de culpa.",
+          "Falou depois do primeiro amigo.",
+          "Geralmente associado e lembrado por tradição ou justiça."
+        ]
+      },
+      {
+        "name": "Zofar",
+        "sub": "jo_provacao",
+        "word": "amigo",
+        "phrase": "O terceiro amigo que fez o discurso mais duro.",
+        "words": [
+          "amigo",
+          "dureza",
+          "justiça",
+          "discurso"
+        ],
+        "phrases": [
+          "O terceiro amigo que fez o discurso mais duro.",
+          "Acusou o amigo de ser punido menos do que merecia.",
+          "Geralmente associado e lembrado por justiça ou dureza."
+        ]
+      },
+      {
+        "name": "Eliú",
+        "sub": "jo_provacao",
+        "word": "jovem",
+        "phrase": "Jovem que falou depois dos mais velhos com raiva.",
+        "words": [
+          "jovem",
+          "ira",
+          "respeito",
+          "sabedoria"
+        ],
+        "phrases": [
+          "Jovem que falou depois dos mais velhos com raiva.",
+          "Defendeu a grandeza de Deus antes da resposta final.",
+          "Geralmente associado e lembrado por juventude ou ira."
+        ]
+      },
+      {
+        "name": "Jesus",
+        "sub": "natal_jesus",
+        "word": "manjedoura",
+        "phrase": "Nasceu numa manjedoura e se tornou o centro da fé cristã.",
+        "words": [
+          "manjedoura",
+          "cruz",
+          "salvador",
+          "carpinteiro"
+        ],
+        "phrases": [
+          "Nasceu numa manjedoura e se tornou o centro da fé cristã.",
+          "Andou sobre as águas e multiplicou pães.",
+          "Geralmente associado e lembrado por manjedoura ou cruz."
+        ]
+      },
+      {
+        "name": "Maria",
+        "sub": "natal_jesus",
+        "word": "anunciação",
+        "phrase": "Disse: faça-se em mim segundo a tua palavra.",
+        "words": [
+          "anunciação",
+          "mãe",
+          "magnificat",
+          "virgem"
+        ],
+        "phrases": [
+          "Disse: faça-se em mim segundo a tua palavra.",
+          "Guardou todas as coisas em seu coração.",
+          "Geralmente associado e lembrado por anjo ou mãe."
+        ]
+      },
+      {
+        "name": "José de Nazaré",
+        "sub": "natal_jesus",
+        "word": "carpinteiro",
+        "phrase": "Recebeu avisos em sonhos e levou a família ao Egito.",
+        "words": [
+          "carpinteiro",
+          "sonho",
+          "fuga",
+          "justo"
+        ],
+        "phrases": [
+          "Recebeu avisos em sonhos e levou a família ao Egito.",
+          "Trabalhava com madeira.",
+          "Geralmente associado e lembrado por carpintaria ou sonhos."
+        ]
+      },
+      {
+        "name": "Isabel",
+        "sub": "natal_jesus",
+        "word": "prima",
+        "phrase": "Sentiu a criança pular no ventre quando a prima chegou.",
+        "words": [
+          "prima",
+          "idade",
+          "gravidez",
+          "visita"
+        ],
+        "phrases": [
+          "Sentiu a criança pular no ventre quando a prima chegou.",
+          "Concebeu na velhice, depois de longos anos estéril.",
+          "Geralmente associado e lembrado por prima ou ventre."
+        ]
+      },
+      {
+        "name": "Zacarias",
+        "sub": "natal_jesus",
+        "word": "mudez",
+        "phrase": "Ficou mudo por não acreditar numa notícia angelical.",
+        "words": [
+          "mudez",
+          "sacerdote",
+          "incenso",
+          "anjo"
+        ],
+        "phrases": [
+          "Ficou mudo por não acreditar numa notícia angelical.",
+          "Voltou a falar ao escrever o nome do filho.",
+          "Geralmente associado e lembrado por tabuinha ou incenso."
+        ]
+      },
+      {
+        "name": "João Batista",
+        "sub": "natal_jesus",
+        "word": "deserto",
+        "phrase": "Vestia pelos de camelo e comia mel silvestre.",
+        "words": [
+          "deserto",
+          "gafanhotos",
+          "Jordão",
+          "precursor"
+        ],
+        "phrases": [
+          "Vestia pelos de camelo e comia mel silvestre.",
+          "Foi decapitado a pedido de uma jovem.",
+          "Geralmente associado e lembrado por gafanhotos ou Jordão."
+        ]
+      },
+      {
+        "name": "Gabriel",
+        "sub": "natal_jesus",
+        "word": "anjo",
+        "phrase": "Mensageiro celeste que visitou uma jovem em Nazaré.",
+        "words": [
+          "anjo",
+          "mensageiro",
+          "anunciação",
+          "trombeta"
+        ],
+        "phrases": [
+          "Mensageiro celeste que visitou uma jovem em Nazaré.",
+          "Também apareceu ao profeta Daniel.",
+          "Geralmente associado e lembrado por anunciação ou anjo."
+        ]
+      },
+      {
+        "name": "Herodes",
+        "sub": "natal_jesus",
+        "word": "massacre",
+        "phrase": "Ordenou matar meninos pequenos por temer um rival.",
+        "words": [
+          "massacre",
+          "rei",
+          "medo",
+          "crianças"
+        ],
+        "phrases": [
+          "Ordenou matar meninos pequenos por temer um rival.",
+          "Reinava na Judeia quando o Messias nasceu.",
+          "Geralmente associado e lembrado por Belém ou estrela."
+        ]
+      },
+      {
+        "name": "Gaspar",
+        "sub": "natal_jesus",
+        "word": "magos",
+        "phrase": "Um dos viajantes que seguiu um astro até Belém.",
+        "words": [
+          "magos",
+          "estrela",
+          "presente",
+          "oriente"
+        ],
+        "phrases": [
+          "Um dos viajantes que seguiu um astro até Belém.",
+          "Trouxe presentes ao recém-nascido.",
+          "Geralmente associado e lembrado por estrela ou ouro."
+        ]
+      },
+      {
+        "name": "Melquior",
+        "sub": "natal_jesus",
+        "word": "magos",
+        "phrase": "Um dos sábios do Oriente que se prostrou diante da criança.",
+        "words": [
+          "magos",
+          "estrela",
+          "incenso",
+          "oriente"
+        ],
+        "phrases": [
+          "Um dos sábios do Oriente que se prostrou diante da criança.",
+          "Viajou seguindo um brilho no céu.",
+          "Geralmente associado e lembrado por estrela ou incenso."
+        ]
+      },
+      {
+        "name": "Baltazar",
+        "sub": "natal_jesus",
+        "word": "magos",
+        "phrase": "Terceiro viajante da tradição, ofereceu um presente funerário.",
+        "words": [
+          "magos",
+          "estrela",
+          "mirra",
+          "oriente"
+        ],
+        "phrases": [
+          "Terceiro viajante da tradição, ofereceu um presente funerário.",
+          "Voltou por outro caminho para não encontrar o tirano.",
+          "Geralmente associado e lembrado por estrela ou mirra."
+        ]
+      },
+      {
+        "name": "Simeão",
+        "sub": "natal_jesus",
+        "word": "templo",
+        "phrase": "Segurou o bebê no templo e disse que já podia partir em paz.",
+        "words": [
+          "templo",
+          "ancião",
+          "consolação",
+          "luz"
+        ],
+        "phrases": [
+          "Segurou o bebê no templo e disse que já podia partir em paz.",
+          "Esperava a consolação de seu povo.",
+          "Geralmente associado e lembrado por templo ou bênção."
+        ]
+      },
+      {
+        "name": "Ana Profetisa",
+        "sub": "natal_jesus",
+        "word": "viúva",
+        "phrase": "Viúva de oitenta e quatro anos que servia no templo.",
+        "words": [
+          "viúva",
+          "templo",
+          "jejum",
+          "oração"
+        ],
+        "phrases": [
+          "Viúva de oitenta e quatro anos que servia no templo.",
+          "Louvou a Deus ao ver a criança.",
+          "Geralmente associado e lembrado por viúva ou templo."
+        ]
+      },
+      {
+        "name": "Pedro",
+        "sub": "doze_apostolos",
+        "word": "rocha",
+        "phrase": "Negou três vezes antes do canto do galo.",
+        "words": [
+          "rocha",
+          "negação",
+          "redes",
+          "chaves"
+        ],
+        "phrases": [
+          "Negou três vezes antes do canto do galo.",
+          "Caminhou sobre as águas, mas afundou.",
+          "Geralmente associado e lembrado por chaves ou galo."
+        ]
+      },
+      {
+        "name": "André",
+        "sub": "doze_apostolos",
+        "word": "irmão",
+        "phrase": "Apresentou o irmão ao mestre e levou um menino com pães.",
+        "words": [
+          "irmão",
+          "peixes",
+          "apresentador",
+          "pescador"
+        ],
+        "phrases": [
+          "Apresentou o irmão ao mestre e levou um menino com pães.",
+          "Foi um dos primeiros chamados.",
+          "Geralmente associado e lembrado por peixes ou irmão."
+        ]
+      },
+      {
+        "name": "Tiago (irmão de João)",
+        "sub": "doze_apostolos",
+        "word": "trovão",
+        "phrase": "Filho do trovão que foi um dos três mais próximos.",
+        "words": [
+          "trovão",
+          "pescador",
+          "filho",
+          "Zebedeu"
+        ],
+        "phrases": [
+          "Filho do trovão que foi um dos três mais próximos.",
+          "Foi o primeiro apóstolo martirizado.",
+          "Geralmente associado e lembrado por trovão ou Zebedeu."
+        ]
+      },
+      {
+        "name": "João",
+        "sub": "doze_apostolos",
+        "word": "amado",
+        "phrase": "O discípulo que o mestre amava, recostou-se no peito dele.",
+        "words": [
+          "amado",
+          "águia",
+          "Patmos",
+          "evangelho"
+        ],
+        "phrases": [
+          "O discípulo que o mestre amava, recostou-se no peito dele.",
+          "Escreveu o último livro da Bíblia no exílio.",
+          "Geralmente associado e lembrado por Patmos ou águia."
+        ]
+      },
+      {
+        "name": "Filipe",
+        "sub": "doze_apostolos",
+        "word": "pergunta",
+        "phrase": "Perguntou onde comprar pão para a multidão.",
+        "words": [
+          "pergunta",
+          "pães",
+          "aproximação",
+          "Natanael"
+        ],
+        "phrases": [
+          "Perguntou onde comprar pão para a multidão.",
+          "Trouxe um amigo debaixo da figueira.",
+          "Geralmente associado e lembrado por pães ou figueira."
+        ]
+      },
+      {
+        "name": "Bartolomeu",
+        "sub": "doze_apostolos",
+        "word": "figueira",
+        "phrase": "Foi visto debaixo de uma figueira antes de ser chamado.",
+        "words": [
+          "figueira",
+          "amigo",
+          "Natanael",
+          "sinceridade"
+        ],
+        "phrases": [
+          "Foi visto debaixo de uma figueira antes de ser chamado.",
+          "Elogiado como alguém sem falsidade.",
+          "Geralmente associado e lembrado por figueira ou sinceridade."
+        ]
+      },
+      {
+        "name": "Mateus",
+        "sub": "doze_apostolos",
+        "word": "cobrador",
+        "phrase": "Deixou a mesa de impostos para seguir o mestre.",
+        "words": [
+          "cobrador",
+          "moedas",
+          "mesa",
+          "Levi"
+        ],
+        "phrases": [
+          "Deixou a mesa de impostos para seguir o mestre.",
+          "Escreveu um dos evangelhos.",
+          "Geralmente associado e lembrado por impostos ou banquete."
+        ]
+      },
+      {
+        "name": "Tomé",
+        "sub": "doze_apostolos",
+        "word": "dúvida",
+        "phrase": "Só acreditou ao ver as marcas.",
+        "words": [
+          "dúvida",
+          "mãos",
+          "cicatrizes",
+          "gêmeo"
+        ],
+        "phrases": [
+          "Só acreditou ao ver as marcas.",
+          "Disse: Senhor meu e Deus meu.",
+          "Geralmente associado e lembrado por dedos ou cicatrizes."
+        ]
+      },
+      {
+        "name": "Tiago de Alfeu",
+        "sub": "doze_apostolos",
+        "word": "menor",
+        "phrase": "Apóstolo cujo apelido o distinguia do outro de mesmo nome.",
+        "words": [
+          "menor",
+          "discreto",
+          "pequeno",
+          "silêncio"
+        ],
+        "phrases": [
+          "Apóstolo cujo apelido o distinguia do outro de mesmo nome.",
+          "Quase nada se sabe de seus feitos.",
+          "Geralmente associado e lembrado por menor ou silêncio."
+        ]
+      },
+      {
+        "name": "Tadeu",
+        "sub": "doze_apostolos",
+        "word": "parente",
+        "phrase": "Apóstolo com nome parecido ao traidor.",
+        "words": [
+          "parente",
+          "carta",
+          "zelo",
+          "nome"
+        ],
+        "phrases": [
+          "Apóstolo com nome parecido ao traidor.",
+          "Perguntou na última ceia por que o mestre se mostraria só a eles.",
+          "Geralmente associado e lembrado por carta ou nome."
+        ]
+      },
+      {
+        "name": "Simão Zelote",
+        "sub": "doze_apostolos",
+        "word": "zelote",
+        "phrase": "Pertenceu a um grupo que lutava contra Roma.",
+        "words": [
+          "zelote",
+          "revolucionário",
+          "fervor",
+          "patriota"
+        ],
+        "phrases": [
+          "Pertenceu a um grupo que lutava contra Roma.",
+          "Seguiu o mestre junto a um cobrador de impostos.",
+          "Geralmente associado e lembrado por zelo ou rebelde."
+        ]
+      },
+      {
+        "name": "Judas Iscariotes",
+        "sub": "doze_apostolos",
+        "word": "traição",
+        "phrase": "Entregou o mestre com um beijo por trinta moedas de prata.",
+        "words": [
+          "traição",
+          "moedas",
+          "beijo",
+          "bolsa"
+        ],
+        "phrases": [
+          "Entregou o mestre com um beijo por trinta moedas de prata.",
+          "Cuidava da bolsa do grupo.",
+          "Geralmente associado e lembrado por moedas ou beijo."
+        ]
+      },
+      {
+        "name": "Lázaro",
+        "sub": "milagres_parabolas",
+        "word": "sepulcro",
+        "phrase": "Estava há quatro dias no túmulo quando ouviu: sai para fora.",
+        "words": [
+          "sepulcro",
+          "ressuscitado",
+          "amigo",
+          "Betânia"
+        ],
+        "phrases": [
+          "Estava há quatro dias no túmulo quando ouviu: sai para fora.",
+          "Irmão de duas irmãs de Betânia.",
+          "Geralmente associado e lembrado por túmulo ou faixas."
+        ]
+      },
+      {
+        "name": "Marta de Betânia",
+        "sub": "milagres_parabolas",
+        "word": "serviço",
+        "phrase": "Reclamou que a irmã não ajudava na casa.",
+        "words": [
+          "serviço",
+          "cozinha",
+          "irmã",
+          "ocupada"
+        ],
+        "phrases": [
+          "Reclamou que a irmã não ajudava na casa.",
+          "Confessou fé diante da morte do irmão.",
+          "Geralmente associado e lembrado por cozinha ou serviço."
+        ]
+      },
+      {
+        "name": "Maria de Betânia",
+        "sub": "milagres_parabolas",
+        "word": "perfume",
+        "phrase": "Ungiu os pés do mestre com perfume caro.",
+        "words": [
+          "perfume",
+          "pés",
+          "escuta",
+          "irmã"
+        ],
+        "phrases": [
+          "Ungiu os pés do mestre com perfume caro.",
+          "Escolheu a boa parte, sentada ouvindo.",
+          "Geralmente associado e lembrado por perfume ou pés."
+        ]
+      },
+      {
+        "name": "Zaqueu",
+        "sub": "milagres_parabolas",
+        "word": "sicômoro",
+        "phrase": "Subiu numa árvore para ver o mestre passar.",
+        "words": [
+          "sicômoro",
+          "baixo",
+          "cobrador",
+          "devolução"
+        ],
+        "phrases": [
+          "Subiu numa árvore para ver o mestre passar.",
+          "Prometeu devolver quatro vezes o que tinha roubado.",
+          "Geralmente associado e lembrado por árvore ou hóspede."
+        ]
+      },
+      {
+        "name": "Bartimeu",
+        "sub": "milagres_parabolas",
+        "word": "cego",
+        "phrase": "Gritou mais alto quando mandaram calar-se.",
+        "words": [
+          "cego",
+          "manto",
+          "grito",
+          "visão"
+        ],
+        "phrases": [
+          "Gritou mais alto quando mandaram calar-se.",
+          "Jogou o manto fora e correu para ser curado.",
+          "Geralmente associado e lembrado por manto ou estrada."
+        ]
+      },
+      {
+        "name": "Nicodemos",
+        "sub": "milagres_parabolas",
+        "word": "noite",
+        "phrase": "Visitou o mestre de noite para fazer perguntas.",
+        "words": [
+          "noite",
+          "fariseu",
+          "nascer",
+          "perfume"
+        ],
+        "phrases": [
+          "Visitou o mestre de noite para fazer perguntas.",
+          "Ajudou a preparar o corpo após a crucificação.",
+          "Geralmente associado e lembrado por noite ou mirra."
+        ]
+      },
+      {
+        "name": "Mulher Samaritana",
+        "sub": "milagres_parabolas",
+        "word": "poço",
+        "phrase": "Encontrou um viajante cansado ao meio-dia em um poço.",
+        "words": [
+          "poço",
+          "água",
+          "sede",
+          "marido"
+        ],
+        "phrases": [
+          "Encontrou um viajante cansado ao meio-dia em um poço.",
+          "Deixou o cântaro para anunciar o que viu.",
+          "Geralmente associado e lembrado por cântaro ou poço."
+        ]
+      },
+      {
+        "name": "Jairo",
+        "sub": "milagres_parabolas",
+        "word": "filha",
+        "phrase": "Chefe da sinagoga que implorou pela filha doente.",
+        "words": [
+          "filha",
+          "sinagoga",
+          "menina",
+          "esperança"
+        ],
+        "phrases": [
+          "Chefe da sinagoga que implorou pela filha doente.",
+          "Ouviu: não temas, crê somente.",
+          "Geralmente associado e lembrado por menina ou sinagoga."
+        ]
+      },
+      {
+        "name": "Mulher do Fluxo de Sangue",
+        "sub": "milagres_parabolas",
+        "word": "toque",
+        "phrase": "Tocou a borda de um manto e foi curada.",
+        "words": [
+          "toque",
+          "manto",
+          "doze",
+          "cura"
+        ],
+        "phrases": [
+          "Tocou a borda de um manto e foi curada.",
+          "Sofreu por doze anos com médicos que não ajudaram.",
+          "Geralmente associado e lembrado por manto ou multidão."
+        ]
+      },
+      {
+        "name": "Filho Pródigo",
+        "sub": "milagres_parabolas",
+        "word": "herança",
+        "phrase": "Gastou a herança e acabou cuidando de porcos.",
+        "words": [
+          "herança",
+          "porcos",
+          "retorno",
+          "festa"
+        ],
+        "phrases": [
+          "Gastou a herança e acabou cuidando de porcos.",
+          "Foi recebido de braços abertos com um bezerro cevado.",
+          "Geralmente associado e lembrado por anel ou banquete."
+        ]
+      },
+      {
+        "name": "Bom Samaritano",
+        "sub": "milagres_parabolas",
+        "word": "estrada",
+        "phrase": "Parou para ajudar quem foi assaltado enquanto outros passaram.",
+        "words": [
+          "estrada",
+          "óleo",
+          "estalagem",
+          "compaixão"
+        ],
+        "phrases": [
+          "Parou para ajudar quem foi assaltado enquanto outros passaram.",
+          "Pagou a estadia do ferido.",
+          "Geralmente associado e lembrado por estrada ou óleo."
+        ]
+      },
+      {
+        "name": "Semeador",
+        "sub": "milagres_parabolas",
+        "word": "sementes",
+        "phrase": "Lançou sementes em solos diferentes.",
+        "words": [
+          "sementes",
+          "terreno",
+          "espinhos",
+          "colheita"
+        ],
+        "phrases": [
+          "Lançou sementes em solos diferentes.",
+          "Uma parte caiu entre pedras e outra entre espinhos.",
+          "Geralmente associado e lembrado por sementes ou solo."
+        ]
+      },
+      {
+        "name": "Pescadores da Rede",
+        "sub": "milagres_parabolas",
+        "word": "peixes",
+        "phrase": "Lançaram a rede e separaram o que prestava do que não.",
+        "words": [
+          "peixes",
+          "rede",
+          "separação",
+          "margem"
+        ],
+        "phrases": [
+          "Lançaram a rede e separaram o que prestava do que não.",
+          "Parábola do fim dos tempos feita com peixes bons e ruins.",
+          "Geralmente associado e lembrado por rede ou praia."
+        ]
+      },
+      {
+        "name": "Publicano e Fariseu",
+        "sub": "milagres_parabolas",
+        "word": "templo",
+        "phrase": "Um orava com orgulho; o outro batia no peito.",
+        "words": [
+          "templo",
+          "oração",
+          "humildade",
+          "golpe"
+        ],
+        "phrases": [
+          "Um orava com orgulho; o outro batia no peito.",
+          "Só um voltou justificado para casa.",
+          "Geralmente associado e lembrado por templo ou orgulho."
+        ]
+      },
+      {
+        "name": "Pilatos",
+        "sub": "paixao_ressurreicao",
+        "word": "lavou",
+        "phrase": "Lavou as mãos diante da multidão.",
+        "words": [
+          "lavou",
+          "mãos",
+          "governador",
+          "inocente"
+        ],
+        "phrases": [
+          "Lavou as mãos diante da multidão.",
+          "Perguntou: o que é a verdade?",
+          "Geralmente associado e lembrado por bacia ou Roma."
+        ]
+      },
+      {
+        "name": "Caifás",
+        "sub": "paixao_ressurreicao",
+        "word": "sacerdócio",
+        "phrase": "Rasgou as vestes ao ouvir a declaração do réu.",
+        "words": [
+          "sacerdócio",
+          "conselho",
+          "acusação",
+          "túnica"
+        ],
+        "phrases": [
+          "Rasgou as vestes ao ouvir a declaração do réu.",
+          "Presidiu o julgamento noturno.",
+          "Geralmente associado e lembrado por sumo-sacerdote ou conselho."
+        ]
+      },
+      {
+        "name": "Barrabás",
+        "sub": "paixao_ressurreicao",
+        "word": "preso",
+        "phrase": "Foi solto no lugar do inocente a pedido do povo.",
+        "words": [
+          "preso",
+          "libertado",
+          "multidão",
+          "troca"
+        ],
+        "phrases": [
+          "Foi solto no lugar do inocente a pedido do povo.",
+          "Era um prisioneiro famoso por revolta e homicídio.",
+          "Geralmente associado e lembrado por preso ou multidão."
+        ]
+      },
+      {
+        "name": "Simão Cireneu",
+        "sub": "paixao_ressurreicao",
+        "word": "cruz",
+        "phrase": "Foi obrigado a carregar a cruz de outro.",
+        "words": [
+          "cruz",
+          "ajuda",
+          "passante",
+          "carregador"
+        ],
+        "phrases": [
+          "Foi obrigado a carregar a cruz de outro.",
+          "Vinha do campo quando foi parado por soldados.",
+          "Geralmente associado e lembrado por cruz ou Cirene."
+        ]
+      },
+      {
+        "name": "José de Arimateia",
+        "sub": "paixao_ressurreicao",
+        "word": "túmulo",
+        "phrase": "Rico e discreto, emprestou seu túmulo novo.",
+        "words": [
+          "túmulo",
+          "linho",
+          "rico",
+          "discípulo"
+        ],
+        "phrases": [
+          "Rico e discreto, emprestou seu túmulo novo.",
+          "Pediu o corpo a um governador.",
+          "Geralmente associado e lembrado por sepulcro ou linho."
+        ]
+      },
+      {
+        "name": "Dimas",
+        "sub": "paixao_ressurreicao",
+        "word": "ladrão",
+        "phrase": "Ouviu: hoje estarás comigo no paraíso.",
+        "words": [
+          "ladrão",
+          "paraíso",
+          "arrependimento",
+          "hoje"
+        ],
+        "phrases": [
+          "Ouviu: hoje estarás comigo no paraíso.",
+          "Reconheceu a inocência do condenado ao lado.",
+          "Geralmente associado e lembrado por cruz ou paraíso."
+        ]
+      },
+      {
+        "name": "Gestas",
+        "sub": "paixao_ressurreicao",
+        "word": "ladrão",
+        "phrase": "Zombou do condenado ao seu lado em vez de pedir ajuda.",
+        "words": [
+          "ladrão",
+          "zombaria",
+          "cruz",
+          "ironia"
+        ],
+        "phrases": [
+          "Zombou do condenado ao seu lado em vez de pedir ajuda.",
+          "Foi crucificado ao lado direito ou esquerdo do inocente.",
+          "Geralmente associado e lembrado por cruz ou zombaria."
+        ]
+      },
+      {
+        "name": "Centurião Romano",
+        "sub": "paixao_ressurreicao",
+        "word": "soldado",
+        "phrase": "Viu os fenômenos e declarou: de fato, este era filho de Deus.",
+        "words": [
+          "soldado",
+          "lança",
+          "confissão",
+          "guarda"
+        ],
+        "phrases": [
+          "Viu os fenômenos e declarou: de fato, este era filho de Deus.",
+          "Comandava a execução no monte.",
+          "Geralmente associado e lembrado por soldado ou lança."
+        ]
+      },
+      {
+        "name": "Malco",
+        "sub": "paixao_ressurreicao",
+        "word": "orelha",
+        "phrase": "Teve a orelha cortada no jardim e curada logo depois.",
+        "words": [
+          "orelha",
+          "espada",
+          "servo",
+          "noite"
+        ],
+        "phrases": [
+          "Teve a orelha cortada no jardim e curada logo depois.",
+          "Servo do sumo sacerdote.",
+          "Geralmente associado e lembrado por orelha ou espada."
+        ]
+      },
+      {
+        "name": "Herodes Antipas",
+        "sub": "paixao_ressurreicao",
+        "word": "zombaria",
+        "phrase": "Mandou vestir o réu com um manto branco e zombou dele.",
+        "words": [
+          "zombaria",
+          "manto",
+          "palácio",
+          "tetrarca"
+        ],
+        "phrases": [
+          "Mandou vestir o réu com um manto branco e zombou dele.",
+          "Mandou prender e matar o precursor.",
+          "Geralmente associado e lembrado por manto ou palácio."
+        ]
+      },
+      {
+        "name": "Cleopas",
+        "sub": "emaus_pentecostes",
+        "word": "estrada",
+        "phrase": "Andou numa estrada sem reconhecer o companheiro de viagem.",
+        "words": [
+          "estrada",
+          "Emaús",
+          "caminhante",
+          "ceia"
+        ],
+        "phrases": [
+          "Andou numa estrada sem reconhecer o companheiro de viagem.",
+          "Disse: não ardia o nosso coração?",
+          "Geralmente associado e lembrado por estrada ou pão."
+        ]
+      },
+      {
+        "name": "Companheiro de Emaús",
+        "sub": "emaus_pentecostes",
+        "word": "estrada",
+        "phrase": "Caminhava ao lado do amigo sem reconhecer quem os acompanhava.",
+        "words": [
+          "estrada",
+          "anônimo",
+          "pão",
+          "ardência"
+        ],
+        "phrases": [
+          "Caminhava ao lado do amigo sem reconhecer quem os acompanhava.",
+          "Reconheceu o viajante só ao partir do pão.",
+          "Geralmente associado e lembrado por estrada ou pão."
+        ]
+      },
+      {
+        "name": "Maria Madalena",
+        "sub": "emaus_pentecostes",
+        "word": "jardim",
+        "phrase": "Foi a primeira a ver o túmulo vazio e a encontrar o ressuscitado.",
+        "words": [
+          "jardim",
+          "túmulo",
+          "vaso",
+          "aparição"
+        ],
+        "phrases": [
+          "Foi a primeira a ver o túmulo vazio e a encontrar o ressuscitado.",
+          "Confundiu-o com o jardineiro.",
+          "Geralmente associado e lembrado por jardim ou perfume."
+        ]
+      },
+      {
+        "name": "Matias",
+        "sub": "emaus_pentecostes",
+        "word": "sorteio",
+        "phrase": "Foi escolhido por sorteio para ocupar uma vaga.",
+        "words": [
+          "sorteio",
+          "substituto",
+          "doze",
+          "escolhido"
+        ],
+        "phrases": [
+          "Foi escolhido por sorteio para ocupar uma vaga.",
+          "Substituiu o traidor.",
+          "Geralmente associado e lembrado por sorteio ou vaga."
+        ]
+      },
+      {
+        "name": "Ananias",
+        "sub": "emaus_pentecostes",
+        "word": "mentira",
+        "phrase": "Reteve parte do valor da venda e mentiu aos líderes.",
+        "words": [
+          "mentira",
+          "venda",
+          "terra",
+          "queda"
+        ],
+        "phrases": [
+          "Reteve parte do valor da venda e mentiu aos líderes.",
+          "Caiu sem vida diante dos apóstolos.",
+          "Geralmente associado e lembrado por terra ou dinheiro."
+        ]
+      },
+      {
+        "name": "Safira",
+        "sub": "emaus_pentecostes",
+        "word": "mentira",
+        "phrase": "Repetiu a mentira do marido poucas horas depois.",
+        "words": [
+          "mentira",
+          "venda",
+          "terra",
+          "esposa"
+        ],
+        "phrases": [
+          "Repetiu a mentira do marido poucas horas depois.",
+          "Foi surpreendida quando entraram os jovens.",
+          "Geralmente associado e lembrado por terra ou dinheiro."
+        ]
+      },
+      {
+        "name": "Tabita",
+        "sub": "emaus_pentecostes",
+        "word": "costureira",
+        "phrase": "Fazia roupas para viúvas e foi chamada de volta à vida.",
+        "words": [
+          "costureira",
+          "vestes",
+          "viúvas",
+          "ressurreição"
+        ],
+        "phrases": [
+          "Fazia roupas para viúvas e foi chamada de volta à vida.",
+          "Também conhecida como Dorcas.",
+          "Geralmente associado e lembrado por agulha ou vestes."
+        ]
+      },
+      {
+        "name": "Paulo",
+        "sub": "paulo_igreja",
+        "word": "Damasco",
+        "phrase": "Perseguidor que foi cegado por uma luz a caminho de uma cidade.",
+        "words": [
+          "Damasco",
+          "estrada",
+          "cartas",
+          "cegueira"
+        ],
+        "phrases": [
+          "Perseguidor que foi cegado por uma luz a caminho de uma cidade.",
+          "Escreveu muitas cartas das prisões.",
+          "Geralmente associado e lembrado por cartas ou Damasco."
+        ]
+      },
+      {
+        "name": "Barnabé",
+        "sub": "paulo_igreja",
+        "word": "encorajador",
+        "phrase": "Apelidado filho da consolação, vendeu um campo para ajudar.",
+        "words": [
+          "encorajador",
+          "apresentação",
+          "parceria",
+          "venda"
+        ],
+        "phrases": [
+          "Apelidado filho da consolação, vendeu um campo para ajudar.",
+          "Apresentou o antigo perseguidor aos demais.",
+          "Geralmente associado e lembrado por campo ou consolação."
+        ]
+      },
+      {
+        "name": "Silas",
+        "sub": "paulo_igreja",
+        "word": "prisão",
+        "phrase": "Cantou na prisão à meia-noite até um terremoto abrir as portas.",
+        "words": [
+          "prisão",
+          "canto",
+          "terremoto",
+          "companheiro"
+        ],
+        "phrases": [
+          "Cantou na prisão à meia-noite até um terremoto abrir as portas.",
+          "Viajou como parceiro missionário.",
+          "Geralmente associado e lembrado por correntes ou hino."
+        ]
+      },
+      {
+        "name": "Timóteo",
+        "sub": "paulo_igreja",
+        "word": "jovem",
+        "phrase": "Jovem discípulo que recebeu duas cartas de um mestre.",
+        "words": [
+          "jovem",
+          "carta",
+          "discípulo",
+          "mãe"
+        ],
+        "phrases": [
+          "Jovem discípulo que recebeu duas cartas de um mestre.",
+          "Foi criado pela mãe e avó na fé.",
+          "Geralmente associado e lembrado por carta ou jovem."
+        ]
+      },
+      {
+        "name": "Lucas",
+        "sub": "paulo_igreja",
+        "word": "médico",
+        "phrase": "Médico que escreveu um evangelho e a sequência.",
+        "words": [
+          "médico",
+          "historiador",
+          "evangelho",
+          "Atos"
+        ],
+        "phrases": [
+          "Médico que escreveu um evangelho e a sequência.",
+          "Viajou como companheiro de um missionário.",
+          "Geralmente associado e lembrado por médico ou Atos."
+        ]
+      },
+      {
+        "name": "Marcos",
+        "sub": "paulo_igreja",
+        "word": "jovem",
+        "phrase": "Segundo a tradição, escreveu o evangelho mais curto.",
+        "words": [
+          "jovem",
+          "evangelho",
+          "fuga",
+          "primo"
+        ],
+        "phrases": [
+          "Segundo a tradição, escreveu o evangelho mais curto.",
+          "Abandonou uma viagem missionária e depois foi reabilitado.",
+          "Geralmente associado e lembrado por evangelho ou primo."
+        ]
+      },
+      {
+        "name": "Estêvão",
+        "sub": "paulo_igreja",
+        "word": "apedrejado",
+        "phrase": "Primeiro mártir, viu os céus abertos antes de morrer.",
+        "words": [
+          "apedrejado",
+          "diácono",
+          "visão",
+          "mártir"
+        ],
+        "phrases": [
+          "Primeiro mártir, viu os céus abertos antes de morrer.",
+          "Orou por quem o apedrejava.",
+          "Geralmente associado e lembrado por pedras ou diácono."
+        ]
+      },
+      {
+        "name": "Filipe Diácono",
+        "sub": "paulo_igreja",
+        "word": "carruagem",
+        "phrase": "Explicou o profeta a um viajante e o batizou no caminho.",
+        "words": [
+          "carruagem",
+          "etíope",
+          "batismo",
+          "estrada"
+        ],
+        "phrases": [
+          "Explicou o profeta a um viajante e o batizou no caminho.",
+          "Foi levado pelo espírito de um lugar a outro.",
+          "Geralmente associado e lembrado por estrada ou batismo."
+        ]
+      },
+      {
+        "name": "Eunuco Etíope",
+        "sub": "paulo_igreja",
+        "word": "carruagem",
+        "phrase": "Lia Isaías sem entender, quando alguém se aproximou.",
+        "words": [
+          "carruagem",
+          "rolo",
+          "água",
+          "viajante"
+        ],
+        "phrases": [
+          "Lia Isaías sem entender, quando alguém se aproximou.",
+          "Perguntou: o que impede que eu seja batizado?",
+          "Geralmente associado e lembrado por rolo ou água."
+        ]
+      },
+      {
+        "name": "Cornélio",
+        "sub": "paulo_igreja",
+        "word": "centurião",
+        "phrase": "Oficial romano que recebeu uma visão e chamou um pescador.",
+        "words": [
+          "centurião",
+          "visão",
+          "generoso",
+          "gentio"
+        ],
+        "phrases": [
+          "Oficial romano que recebeu uma visão e chamou um pescador.",
+          "Foi o primeiro não judeu a ser acolhido na igreja.",
+          "Geralmente associado e lembrado por centurião ou visão."
+        ]
+      },
+      {
+        "name": "Lídia",
+        "sub": "paulo_igreja",
+        "word": "tintureira",
+        "phrase": "Vendedora de tecidos caros que abriu sua casa.",
+        "words": [
+          "tintureira",
+          "púrpura",
+          "casa",
+          "vendedora"
+        ],
+        "phrases": [
+          "Vendedora de tecidos caros que abriu sua casa.",
+          "Foi a primeira convertida na Europa.",
+          "Geralmente associado e lembrado por púrpura ou rio."
+        ]
+      },
+      {
+        "name": "Priscila",
+        "sub": "paulo_igreja",
+        "word": "tendas",
+        "phrase": "Fabricava tendas com o marido e ensinou um orador.",
+        "words": [
+          "tendas",
+          "casal",
+          "mestra",
+          "hospitalidade"
+        ],
+        "phrases": [
+          "Fabricava tendas com o marido e ensinou um orador.",
+          "Hospedou uma igreja em sua casa.",
+          "Geralmente associado e lembrado por tendas ou casal."
+        ]
+      },
+      {
+        "name": "Áquila",
+        "sub": "paulo_igreja",
+        "word": "tendas",
+        "phrase": "Artesão que viajou de Roma a Corinto com a esposa.",
+        "words": [
+          "tendas",
+          "casal",
+          "artesão",
+          "exílio"
+        ],
+        "phrases": [
+          "Artesão que viajou de Roma a Corinto com a esposa.",
+          "Trabalhou ao lado de um missionário no mesmo ofício.",
+          "Geralmente associado e lembrado por tendas ou casal."
+        ]
+      },
+      {
+        "name": "Êutico",
+        "sub": "paulo_igreja",
+        "word": "janela",
+        "phrase": "Dormiu durante um sermão longo e caiu da janela.",
+        "words": [
+          "janela",
+          "sono",
+          "sermão",
+          "queda"
+        ],
+        "phrases": [
+          "Dormiu durante um sermão longo e caiu da janela.",
+          "Foi trazido de volta à vida depois de um abraço.",
+          "Geralmente associado e lembrado por janela ou sono."
+        ]
+      },
+      {
+        "name": "Herodes Agripa",
+        "sub": "paulo_igreja",
+        "word": "perseguidor",
+        "phrase": "Prendeu um apóstolo, que foi libertado por um anjo.",
+        "words": [
+          "perseguidor",
+          "prisão",
+          "vermes",
+          "discurso"
+        ],
+        "phrases": [
+          "Prendeu um apóstolo, que foi libertado por um anjo.",
+          "Aceitou ser chamado de deus e sofreu consequências.",
+          "Geralmente associado e lembrado por prisão ou discurso."
+        ]
+      }
+    ]
   }
 };
 
@@ -107047,6 +110358,53 @@ const PARES = {
     "Egito|Grécia",
     "África do Sul|Nigéria",
     "Turquia|Marrocos"
+  ],
+  "Personagens Bíblicos": [
+    "Moisés|Josué",
+    "Davi|Golias",
+    "Sansão|Dalila",
+    "Caim|Abel",
+    "Adão|Eva",
+    "Abraão|Sara",
+    "Jacó|Esaú",
+    "Isaque|Ismael",
+    "Raquel|Lia",
+    "José do Egito|Benjamim",
+    "Pedro|Paulo",
+    "Pedro|João",
+    "Judas Iscariotes|Pilatos",
+    "Maria|Isabel",
+    "Elias|Eliseu",
+    "Davi|Salomão",
+    "Davi|Saul",
+    "Noé|Moisés",
+    "Rute|Noemi",
+    "Rute|Ester",
+    "Débora|Jael",
+    "Gideão|Sansão",
+    "Jezabel|Dalila",
+    "Acabe|Jezabel",
+    "Marta de Betânia|Maria de Betânia",
+    "Zacarias|Isabel",
+    "João Batista|Elias",
+    "Nabucodonosor|Belsazar",
+    "Pilatos|Herodes Antipas",
+    "Pilatos|Caifás",
+    "Estêvão|Paulo",
+    "Barnabé|Silas",
+    "Cleopas|Companheiro de Emaús",
+    "Tomé|Pedro",
+    "Mateus|Zaqueu",
+    "Filho Pródigo|Bom Samaritano",
+    "Daniel|Sadraque",
+    "Mesaque|Abede-Nego",
+    "Ananias|Safira",
+    "Gaspar|Melquior",
+    "Jonas|Elias",
+    "Faraó de José|Faraó do Êxodo",
+    "Dimas|Gestas",
+    "Priscila|Áquila",
+    "Sem|Cam"
   ]
 };
 
